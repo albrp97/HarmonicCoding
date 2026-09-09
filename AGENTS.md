@@ -38,7 +38,7 @@ Before major work, read these in order:
 - `.github/prompts/` contains reusable workflow prompts.
 - `.github/skills/` contains executable skill contracts and focused references.
 - `.github/aidd-config.yml` is the machine-readable delivery configuration.
-- `.github/aidd-map.md` inventories the reusable AIDD bundle.
+- `.github/aidd-map.md` inventories the Harmonic Coding workflow bundle.
 - `.github/instructions/` contains path-scoped rules.
 - `ai-evals/aidd-planning/` and `ai-evals/aidd-lifecycle/` contain behavioral
   workflow evaluations.

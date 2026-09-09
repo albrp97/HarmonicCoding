@@ -1,7 +1,13 @@
-# AIDD Repository Workflow
+# Harmonic Coding Repository Workflow
 
-This directory contains a repository-neutral, evidence-first workflow for
-turning an objective into focused implementation tickets.
+This directory contains Harmonic Coding's repository-native, evidence-first
+workflow for turning an objective into focused implementation tickets.
+
+Harmonic Coding is the product and operating model. Its current workflow is a
+modified implementation of patterns explored in the AIDD research; AIDD is not
+a separate framework that adopting repositories need to introduce. Some
+internal filenames retain the `aidd-` prefix for compatibility with existing
+prompts, skills, and evaluations.
 
 For the full Harmonic Coding explanation, read:
 
@@ -10,7 +16,7 @@ For the full Harmonic Coding explanation, read:
 - [`docs/guide/aidd-use-case-workflows.md`](../docs/guide/aidd-use-case-workflows.md)
   for typical end-to-end workflows;
 - [`docs/guide/aidd-bundle-migration.md`](../docs/guide/aidd-bundle-migration.md)
-  for the integration boundary between the reusable bundle and this
+  for the integration boundary between the modified workflow and this
   repository's local extensions.
 
 ## Planning hierarchy

@@ -17,7 +17,11 @@
 - `run-markdown-pipeline` — execute an ordered markdown task list using Harmonic Coding workflow rules
 - `pilot-runtime` — pilot the current runtime on real work and capture hardening actions
 
-## Core AIDD skill contracts
+## Core Harmonic Coding skill contracts
+
+These contracts use the existing `aidd-` filename prefix for compatibility with
+the prompt and evaluation surfaces. They are part of Harmonic Coding rather
+than a separate framework.
 
 The reusable contracts used by the current runtime live in `.github/skills/`.
 The most commonly routed contracts are:

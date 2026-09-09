@@ -7,9 +7,9 @@ This guide adds the missing operational layer between the research/manuals in th
 Read [`aidd-operating-model.md`](./aidd-operating-model.md) for the shared
 runtime contract and [`aidd-use-case-workflows.md`](./aidd-use-case-workflows.md)
 for practical end-to-end recipes. The prompt list below describes the original
-Harmonic Coding workflow family; the newer AIDD skills and prompts extend it
-with canonical planning, evidence, static analysis, guided/automatic modes,
-and ordered delivery gates.
+Harmonic Coding workflow family; the current Harmonic Coding skill contracts
+and prompts extend it with canonical planning, evidence, static analysis,
+guided/automatic modes, and ordered delivery gates.
 
 - `.github/prompts/create-repository-map.prompt.md`
 - `.github/prompts/discover-project-objective.prompt.md`
@@ -886,7 +886,8 @@ Turn it into a skill when you need:
 - a permanent trigger description
 - a repeatable instruction contract
 - project-specific constraints
-- integration with a larger skill-routing system such as AIDD or OpenCode
+- integration with a larger skill-routing system such as Harmonic Coding's
+  internal skill layer or OpenCode
 
 In that case, keep the same sequence:
 1. research or review first

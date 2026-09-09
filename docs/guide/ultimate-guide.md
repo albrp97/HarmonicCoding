@@ -1,6 +1,13 @@
-# The Ultimate Guide to Human-Directed AI Engineering
+# The Ultimate Guide to Human-Directed AI Engineering with Harmonic Coding
 
 > This is the operations manual for advanced AI-assisted development. Not a tutorial — a reference system for practitioners who want the maximum yield from every AI interaction. Applies whether you are starting from zero or retrofitting an existing codebase.
+
+> **Current implementation note:** Harmonic Coding is the product and
+> repository workflow described by this project. Some sections below preserve
+> historical AIDD terminology and examples from the research phase. For the
+> current implementation, use `docs/guide/new-project-guide.md`,
+> `docs/guide/aidd-operating-model.md`, and the `.github/` workflow surfaces;
+> do not install a separate AIDD package.
 
 ---
 

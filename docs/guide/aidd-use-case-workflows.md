@@ -1,9 +1,10 @@
-# AIDD Use-Case Workflows
+# Harmonic Coding Use-Case Workflows
 
-This guide is a practical command map for the AIDD bundle in Harmonic Coding.
-Use the shortest workflow that satisfies the change. Do not create a full
-planning hierarchy for an isolated typo unless the repository already requires
-one.
+This guide is a practical command map for Harmonic Coding's modified workflow.
+The `aidd-` names used by some prompts and skills are compatibility names for
+internal implementation surfaces, not the product name. Use the shortest
+workflow that satisfies the change. Do not create a full planning hierarchy for
+an isolated typo unless the repository already requires one.
 
 ## Prompt and skill convention
 

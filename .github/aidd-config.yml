@@ -1,4 +1,4 @@
-# Optional repository-specific AIDD delivery configuration.
+# Optional repository-specific Harmonic Coding delivery configuration.
 #
 # Empty command arrays mean "discover the repository's command" rather than
 # "skip the check". Do not store credentials, tokens, or other secrets here.

@@ -2,14 +2,17 @@
 
 > A Copilot-first guide for choosing the right workflow tool.
 
-Harmonic Coding already covers the spec-driven and AIDD layer. This guide is the missing bridge between "what to build" and "which workflow engine should carry the work."
+Harmonic Coding combines spec-driven practices with a modified workflow layer
+informed by AIDD research. This guide is the bridge between "what to build" and
+"which workflow engine should carry the work."
 
 ## Default rule
 
 Start with the existing Harmonic Coding docs.
 
 1. Use spec-driven development when scope or contracts matter.
-2. Use AIDD when you need discovery, task breakdown, or a disciplined execution loop.
+2. Use Harmonic Coding's workflow layer when you need discovery, task
+   breakdown, or a disciplined execution loop.
 3. Add one of the workflow tools below only when the task genuinely needs it.
 
 Before implementation starts, use `docs/guide/delivery-workflows.md` as the repo-shaping checklist:
@@ -37,7 +40,7 @@ Before implementation starts, use `docs/guide/delivery-workflows.md` as the repo
 ## Recommended Harmonic Coding stack
 
 - **Copilot** as the primary interface.
-- **AIDD/spec docs** as the source of truth.
+- **Harmonic Coding workflow and spec docs** as the source of truth.
 - **Aider** for controlled implementation loops.
 - **LangGraph** when the task must happen in explicit steps.
 - **Pydantic AI** when the output must be typed and validated.

@@ -1,10 +1,11 @@
-# AIDD Operating Model
+# Harmonic Coding Operating Model
 
-This guide explains the repository-native AIDD runtime now included in
-Harmonic Coding. The runtime is a set of instructions, skills, prompts,
-configuration, evidence rules, and evaluations. It is not a separate server or
-CLI, and it does not replace the repository's own test runner, CI, or hosting
-provider.
+This guide explains the repository-native Harmonic Coding runtime. It is a
+modified implementation of workflow patterns explored in the AIDD research,
+but it is not a separate AIDD product or dependency. The runtime is a set of
+instructions, skills, prompts, configuration, evidence rules, and evaluations.
+It is not a separate server or CLI, and it does not replace the repository's
+own test runner, CI, or hosting provider.
 
 ## Start here
 
@@ -29,14 +30,15 @@ When applying the system to another repository, continue with
 | `.github/aidd-config.yml` | Canonical commands, paths, gates, modes, and delivery policy |
 | `.github/skills/` | Detailed executable contracts for planning, testing, review, and delivery |
 | `.github/prompts/` | User-facing entrypoints that invoke the skill contracts |
-| `.github/aidd-map.md` | Inventory and navigation map for the reusable bundle |
+| `.github/aidd-map.md` | Inventory and navigation map for the Harmonic Coding workflow |
 | `evidence/` | Per-ticket append-only delivery evidence in adopting projects |
 | `ai-evals/` | Behavioral and structural workflow evaluations |
 | `harmonic-custom/` | Harmonic Coding-specific wrappers and local overrides |
 | `docs/guide/` | Human-readable operating and adoption documentation |
 
 Existing `.github/instructions/`, workflow templates, and CI workflows remain
-repository-specific extensions. The reusable AIDD bundle does not replace them.
+repository-specific extensions. The Harmonic Coding workflow does not replace
+them.
 
 ## Canonical planning model
 

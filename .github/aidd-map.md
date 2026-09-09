@@ -1,6 +1,6 @@
-# `.github` AIDD Map
+# `.github` Harmonic Coding Workflow Map
 
-> **Status:** Merged AIDD bundle inventory and repository-specific workflow
+> **Status:** Merged Harmonic Coding workflow inventory and repository-specific workflow
 > extensions for Harmonic Coding.
 > and deterministic review improvements.
 >
@@ -8,7 +8,7 @@
 >
 > **Authoring model used:** GPT-5.6 Luna with high reasoning.
 >
-> **Mapped AIDD bundle:** 162 files under `.github`. Harmonic Coding retains
+> **Mapped modified workflow:** 162 files under `.github`. Harmonic Coding retains
 > additional repository-specific instructions and workflow templates, for 187
 > total `.github` files after the merge. Five lifecycle evals and
 > twenty-six planning evals are maintained outside this map at

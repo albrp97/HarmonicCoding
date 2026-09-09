@@ -1,4 +1,4 @@
-# Repository AIDD Copilot Instructions
+# Harmonic Coding Copilot Instructions
 
 Use these instructions for repository-neutral, evidence-first delivery. Adapt
 to the repository's actual structure, tooling, provider, and conventions; do

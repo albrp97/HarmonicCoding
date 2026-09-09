@@ -1,6 +1,10 @@
-# AIDD Framework: Practical Guide
+# Harmonic Coding Workflow Guide
 
-> How to install, configure, and operate the AIDD Framework in a real project. This is the hands-on usage guide — concrete commands, real file templates, and the decision points that matter.
+> Historical hands-on guidance for the workflow patterns that informed Harmonic
+> Coding. The current product is Harmonic Coding, not a separate AIDD
+> framework. Use `docs/guide/new-project-guide.md` and
+> `docs/guide/aidd-operating-model.md` for the maintained setup and operating
+> contract; the legacy examples below are retained as research context.
 
 ---
 

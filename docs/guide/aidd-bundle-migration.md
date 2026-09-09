@@ -1,7 +1,9 @@
-# AIDD Bundle Migration Record
+# Harmonic Coding Workflow Migration Record
 
-This document records how the repository-neutral AIDD bundle was incorporated
-into Harmonic Coding.
+This document records how the modified, repository-neutral Harmonic Coding
+workflow was incorporated into the repository. The workflow builds on patterns
+explored in the AIDD research, but Harmonic Coding is the product and the
+adopter-facing name.
 
 ## Imported surfaces
 
@@ -14,7 +16,7 @@ The migration imported the completed bundle into:
 - `ai-evals/aidd-planning/`
 - `ai-evals/aidd-lifecycle/`
 
-The bundle includes planning lifecycle rules, verified artifact persistence,
+The workflow includes planning lifecycle rules, verified artifact persistence,
 TDD and automated functionality gates, agent-owned technical verification,
 deterministic static analysis, review remediation, evidence, guided and
 automatic development modes, and ordered delivery operations.
@@ -32,7 +34,7 @@ The migration deliberately preserved:
 
 These files are local Harmonic Coding extensions or repository automation. They
 remain authoritative for their own paths and are expected to complement the
-reusable AIDD contracts.
+reusable workflow contracts.
 
 ## Compatibility rules
 

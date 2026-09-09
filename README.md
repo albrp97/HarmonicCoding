@@ -10,6 +10,12 @@ The project exists to make that work **durable, structured, and repeatable**. In
 
 In practice, it helps a project go from **understanding the objective**, to **breaking work into epics/phases/tickets**, to **setting up delivery and CI expectations**, to **implementing features**, to **reviewing, testing, repairing, and merging work** with a consistent process.
 
+**Harmonic Coding is the product name and the operating model.** The workflow
+implemented in this repository is Harmonic Coding's modified, repository-native
+version of patterns explored in the AIDD research. AIDD is implementation
+lineage and historical context, not a separate framework that adopters need to
+introduce or use.
+
 ## Skills and workflows included
 
 The runtime already includes a usable operating set of **skills** and **workflow prompts**.
@@ -137,10 +143,10 @@ This repository already includes the runtime baseline.
 - `tools/eval_workflows.py`
 - `.github/workflows/workflow-evals.yml`
 
-### Current AIDD contract
+### Current Harmonic Coding workflow contract
 
-The repository now includes the repository-neutral AIDD delivery bundle used by
-the current Harmonic Coding workflow. Its canonical planning hierarchy is:
+The repository now includes Harmonic Coding's modified, repository-neutral
+delivery workflow. Its canonical planning hierarchy is:
 
 ```text
 objective -> scope -> capability -> phase -> feature -> ticket
@@ -158,8 +164,11 @@ The runtime supports:
 - exact automatic validation through
   `rubber-duck / gpt-5.6-luna / high / all-validation`.
 
-The machine-readable contract is `.github/aidd-config.yml`. The human-readable
-contract is [`docs/guide/aidd-operating-model.md`](./docs/guide/aidd-operating-model.md).
+The machine-readable Harmonic Coding contract is `.github/aidd-config.yml`. The
+human-readable contract is
+[`docs/guide/aidd-operating-model.md`](./docs/guide/aidd-operating-model.md).
+The `aidd-` prefixes remain in some filenames for compatibility with the
+existing skill and evaluation surfaces; they do not change the product name.
 
 ---
 
@@ -217,11 +226,11 @@ If you need a task-specific recipe, use:
 
 - `docs/guide/aidd-use-case-workflows.md`
 
-For the current AIDD runtime contract, use:
+For the current Harmonic Coding operating model, use:
 
 - `docs/guide/aidd-operating-model.md`
 
-For practical task recipes and typical end-to-end flows, use:
+For practical Harmonic Coding task recipes and typical end-to-end flows, use:
 
 - `docs/guide/aidd-use-case-workflows.md`
 
@@ -235,13 +244,13 @@ For practical task recipes and typical end-to-end flows, use:
 | strict onboarding for a new repo | [`docs/guide/new-project-guide.md`](./docs/guide/new-project-guide.md) |
 | full workflow catalog | [`docs/guide/delivery-workflows.md`](./docs/guide/delivery-workflows.md) |
 | repo baseline and setup files | [`docs/guide/setup-guide.md`](./docs/guide/setup-guide.md) |
-| AIDD runtime contract | [`docs/guide/aidd-operating-model.md`](./docs/guide/aidd-operating-model.md) |
-| typical AIDD use cases | [`docs/guide/aidd-use-case-workflows.md`](./docs/guide/aidd-use-case-workflows.md) |
-| AIDD bundle migration record | [`docs/guide/aidd-bundle-migration.md`](./docs/guide/aidd-bundle-migration.md) |
+| Harmonic Coding operating model | [`docs/guide/aidd-operating-model.md`](./docs/guide/aidd-operating-model.md) |
+| typical Harmonic Coding use cases | [`docs/guide/aidd-use-case-workflows.md`](./docs/guide/aidd-use-case-workflows.md) |
+| Harmonic Coding workflow migration record | [`docs/guide/aidd-bundle-migration.md`](./docs/guide/aidd-bundle-migration.md) |
 | workflow/tool selection | [`docs/guide/developer-guide.md`](./docs/guide/developer-guide.md) |
 | broader operating reference | [`docs/guide/ultimate-guide.md`](./docs/guide/ultimate-guide.md) |
 | deeper spec-driven operating model | [`docs/guide/advanced-playbook.md`](./docs/guide/advanced-playbook.md) |
-| AIDD comparison and runtime history | [`docs/guide/aidd-gap-closure-plan.md`](./docs/guide/aidd-gap-closure-plan.md) |
+| workflow research and historical lineage | [`docs/guide/aidd-gap-closure-plan.md`](./docs/guide/aidd-gap-closure-plan.md) |
 
 ---
 
@@ -353,7 +362,7 @@ The repo still includes the research base that informed the runtime:
 - [`docs/research/04-token-economics.md`](./docs/research/04-token-economics.md)
 - [`docs/research/00-transcript-intelligence.md`](./docs/research/00-transcript-intelligence.md)
 
-### AIDD and synthesis
+### Workflow research and synthesis
 
 - [`docs/research/05-aidd-framework.md`](./docs/research/05-aidd-framework.md)
 - [`docs/research/06-synthesis.md`](./docs/research/06-synthesis.md)
@@ -390,7 +399,7 @@ The repo still includes the research base that informed the runtime:
 
 ## Current state
 
-The AIDD-alignment gap plan has been completed in this repository.
+The workflow-alignment work has been incorporated into Harmonic Coding.
 
 That means the repo now contains:
 
@@ -398,7 +407,7 @@ That means the repo now contains:
 - the local override layer
 - the workflow prompts
 - the executable skill contracts
-- the canonical AIDD configuration and evidence rules
+- the canonical Harmonic Coding configuration and evidence rules
 - the skill entrypoints
 - the review and user-testing workflow set
 - deterministic static-analysis and review-remediation guidance

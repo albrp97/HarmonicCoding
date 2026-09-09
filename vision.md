@@ -6,7 +6,7 @@ Harmonic Coding exists to turn AI-assisted software engineering into a repeatabl
 
 - engineers who want a strict workflow for using AI in real software delivery
 - repo owners who need reusable planning, setup, review, and implementation procedures
-- teams comparing or combining spec-driven and AIDD-style operating models
+- teams comparing or combining spec-driven and other repository operating models
 
 ## Goals
 
