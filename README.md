@@ -1,10 +1,16 @@
 # Harmonic Coding
 
-![Harmonic Coding](./harmonic-coding-banner.svg)
+<p align="center">
+  <img src="./harmonic-coding-banner.svg" alt="Harmonic Coding" width="100%">
+</p>
 
-> A repository system for planning, building, reviewing, and shipping software with AI in a controlled way.
+> **Human-Directed AI-assisted software development** for planning, building,
+> reviewing, and shipping software in a controlled, durable, and repeatable way.
 
-Harmonic Coding is a **repo-based operating model for Human Directed AI-assisted software development**. It was created to solve a simple problem: most AI coding work is too session-based, too fragile, and too dependent on whatever the model happens to remember in the current chat.
+Harmonic Coding is a **repo-based operating model for Human-Directed
+AI-assisted software development**. It was created to solve a simple problem:
+most AI coding work is too session-based, too fragile, and too dependent on
+whatever the model happens to remember in the current chat.
 
 The project exists to make that work **durable, structured, and repeatable**. Instead of relying on one-off prompts, Harmonic Coding puts the operating logic inside the repository itself through instructions, planning flows, delivery workflows, review loops, reusable skills, and validation checks.
 
