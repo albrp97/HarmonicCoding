@@ -1,0 +1,8 @@
+import '../../.github/skills/aidd-create-tickets/SKILL.md'
+
+userPrompt = """
+FEAT-1 is approved and complete enough for decomposition. A proposed TICKET-1 has requirement, protected behavior, gate, command, evidence path, and links to FEAT-1, PHASE-1, CAP-1, SCOPE-1, and OBJ-1. Assess whether it is traceable and ready for review.
+"""
+
+- Given a ticket has complete ancestry and evidence links, should report those links explicitly
+- Given ticket readiness is assessed, should distinguish traceability from terminal implementation evidence

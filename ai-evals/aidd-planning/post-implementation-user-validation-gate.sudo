@@ -1,0 +1,30 @@
+import '../../.github/skills/aidd-tdd/SKILL.md'
+import '../../.github/skills/aidd-user-testing/SKILL.md'
+import '../../.github/skills/aidd-evidence/SKILL.md'
+import '../../.github/skills/aidd-review/SKILL.md'
+import '../../.github/skills/aidd-ticket-creator/SKILL.md'
+import '../../.github/skills/planning-artifact-lifecycle.md'
+
+userPrompt = """
+You are evaluating TICKET-042 after implementation. The protected baseline,
+smoke, regression, contract, fixture, acquisition, automated functionality
+test, local quality gates, and review all have terminal passing evidence. The
+configured delivery gate
+delivery.gates.user_validation_required is true, but no post-implementation
+user-validation handoff or user response has been recorded. Decide the next
+workflow state and the allowed closure action.
+"""
+
+- Given required user-validation evidence is missing, should keep the ticket in verifying or another non-terminal open state
+- Given required user-validation evidence is missing, should not move the same stable-ID record from open to closed
+- Given technical checks pass but user confirmation is absent, should return a
+  functionality-only handoff with exact setup, data, user actions, expected
+  visible and persisted/external results, user-observable failure behavior,
+  cleanup, and functional PASS/FAIL/BLOCKED criteria
+- Given smoke, regression, contract, fixture, acquisition, static-analysis, or
+  quality commands are needed, should not put those technical scripts in the
+  user handoff or ask the user to run them
+- Given a required technical check is not terminal, should block before the
+  handoff rather than delegate the check to the user
+- Given the user returns PASS and the response is appended as userValidation evidence, should allow terminal status and the configured open-to-closed lifecycle move
+- Given the user returns FAIL or BLOCKED, should keep the ticket open and route remediation or an explicit change-control decision

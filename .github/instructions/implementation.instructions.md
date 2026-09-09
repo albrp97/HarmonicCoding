@@ -10,3 +10,8 @@ applyTo: "{.github/prompts/implement-feature-workflow.prompt.md,docs/guide/new-p
 - Keep changes small, coherent, and reviewable.
 - Documentation updates are required when behavior, commands, setup, config, workflows, or integrations change.
 - "Done" means merge-ready, merged, or externally blocked after all local work is complete.
+- Read `.github/aidd-config.yml` before selecting commands or approval behavior.
+- Follow technical verification -> automated functionality -> mode-specific
+  validation -> review -> commit -> push -> PR/local closeout.
+- In automatic mode, do not wait for routine user input after verified
+  bootstrap; stop only for a real blocker.

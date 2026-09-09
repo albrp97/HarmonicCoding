@@ -8,29 +8,49 @@ Before major work, read these in order:
 
 1. `vision.md`
 2. `README.md`
-3. `docs/guide/new-project-guide.md` when the task is about applying Harmonic Coding to a repository
-4. `docs/guide/delivery-workflows.md` when the task is about planning, setup, review, or implementation flow
-5. `docs/guide/aidd-gap-closure-plan.md` when the task is about closing the current AIDD-alignment gaps
+3. `docs/guide/aidd-operating-model.md` for the current runtime contract,
+   modes, evidence, and validation ownership
+4. `docs/guide/aidd-use-case-workflows.md` for practical workflow recipes
+5. `docs/guide/new-project-guide.md` when the task is about applying Harmonic
+   Coding to another repository
+6. `docs/guide/delivery-workflows.md` when the task is about planning, setup,
+   review, or implementation flow
+7. `docs/guide/aidd-gap-closure-plan.md` for historical AIDD-alignment
+   decisions
 
 ## Core operating rules
 
 - Preserve the current planning stack: repository map, objective, problem/users/success, scope, capability map, epics, phases, tickets, reviews.
+- Use the canonical delivery hierarchy `objective -> scope -> capability ->
+  phase -> feature -> ticket` for new planning artifacts. Existing epics remain
+  supported as a compatibility layer and must be linked to the canonical
+  hierarchy rather than silently discarded.
 - Do not jump straight to implementation when planning or setup artifacts are missing.
 - Treat documentation, workflow prompts, and instruction files as production assets that must stay aligned.
 - When a workflow changes, update the relevant guide and prompt file together.
-- Do not mark work complete at "code written." Completion requires the documented validation and review loop.
+- Do not mark work complete at "code written." Completion requires technical
+  verification, an automated functionality test, mode-specific validation,
+  review, and the configured delivery loop.
 
 ## Repository context
 
 - `docs/guide/` contains the main operational guides.
 - `.github/prompts/` contains reusable workflow prompts.
+- `.github/skills/` contains executable skill contracts and focused references.
+- `.github/aidd-config.yml` is the machine-readable delivery configuration.
+- `.github/aidd-map.md` inventories the reusable AIDD bundle.
 - `.github/instructions/` contains path-scoped rules.
+- `ai-evals/aidd-planning/` and `ai-evals/aidd-lifecycle/` contain behavioral
+  workflow evaluations.
 - `harmonic-custom/` contains the local override layer and reusable skill entrypoints.
 
 ## Task routing
 
 - New project or repo-shaping task => use `docs/guide/new-project-guide.md`
-- Planning stack task => use the matching workflow in `.github/prompts/`
+- Runtime, mode, evidence, or validation question => use
+  `docs/guide/aidd-operating-model.md`
+- Typical workflow selection => use `docs/guide/aidd-use-case-workflows.md`
+- Planning stack task => use the matching prompt or skill in `.github/`
 - Setup / CI / branch / PR workflow task => use `.github/prompts/setup-project-workflow.prompt.md`
 - Ticket delivery task => use `.github/prompts/implement-feature-workflow.prompt.md`
 - Review / security / hotspot / PR-triage task => use the dedicated review workflows

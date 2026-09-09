@@ -10,6 +10,10 @@ Use this guide when:
 - you are adopting Harmonic Coding in an existing repository
 - you want a strict order for planning, setup, implementation, and review
 
+For the detailed runtime contract, read
+[`aidd-operating-model.md`](./aidd-operating-model.md) first. For task-specific
+recipes, use [`aidd-use-case-workflows.md`](./aidd-use-case-workflows.md).
+
 Do **not** start normal implementation before this guide says the repository is ready.
 
 ## What this guide is for
@@ -36,6 +40,8 @@ The current Harmonic Coding runtime for this repository is made of:
 
 - `AGENTS.md`
 - `.github/copilot-instructions.md`
+- `.github/aidd-config.yml`
+- `.github/skills/`
 - `.github/instructions/*.instructions.md`
 - `harmonic-custom/AGENTS.md`
 - `harmonic-custom/config.yml`
@@ -44,6 +50,8 @@ The current Harmonic Coding runtime for this repository is made of:
 - `docs/guide/delivery-workflows.md`
 - `.github/prompts/*.prompt.md`
 - `ai-evals/workflow-contracts.json`
+- `ai-evals/aidd-planning/`
+- `ai-evals/aidd-lifecycle/`
 
 Use those files as the current execution system.
 
@@ -67,12 +75,14 @@ If you want the shortest correct setup path for a new repository, do this:
    - `docs/planning/`
    - `docs/specs/`
    - `harmonic-custom/`
-2. read `README.md`, `docs/guide/setup-guide.md`, and `docs/guide/delivery-workflows.md`
-3. run the planning stack from repository map through backlog
-4. run the planning reviews
-5. run the setup / CI workflow
-6. run the pre-implementation checklist
-7. only then implement one ticket using the feature workflow
+2. read `README.md`, `docs/guide/aidd-operating-model.md`,
+   `docs/guide/setup-guide.md`, and `docs/guide/delivery-workflows.md`
+3. choose `guided` or `automatic` development during project bootstrap
+4. run the planning stack from repository map through backlog
+5. run the planning reviews
+6. run the setup / CI workflow
+7. run the pre-implementation checklist
+8. only then implement one ticket using the feature workflow
 
 If any of those steps is missing, the repo is not ready for normal implementation.
 
@@ -94,12 +104,13 @@ Minimum baseline means:
 Follow these phases in order:
 
 1. prepare the repository context
-2. create the planning baseline
-3. review the planning layers
-4. define setup, quality, and CI/CD
-5. confirm implementation readiness
-6. implement one ticket at a time
-7. keep the backlog and review loops healthy
+2. select and persist the development mode
+3. create the planning baseline
+4. review the planning layers
+5. define setup, quality, and CI/CD
+6. confirm implementation readiness
+7. implement one ticket at a time
+8. keep the backlog and review loops healthy
 
 ## Phase 0 — Read the right docs first
 

@@ -13,6 +13,10 @@ Harmonic Coding exists to turn AI-assisted software engineering into a repeatabl
 1. Provide a durable workflow system that starts before coding and continues through PR repair.
 2. Preserve strong upfront planning instead of letting AI invent scope during implementation.
 3. Make the workflows reusable across repositories through stable instructions, prompts, and guides.
+4. Separate agent-owned technical verification from human functionality
+   validation so delivery decisions are evidence-based.
+5. Support both guided development and verified automatic development without
+   weakening security, branch, provider, or merge protections.
 
 ## Non-Goals
 
@@ -25,9 +29,13 @@ Harmonic Coding exists to turn AI-assisted software engineering into a repeatabl
 - the framework should stay tool-agnostic enough to work with Copilot-first workflows
 - the workflow stack should stay lean and avoid overlapping layers without clear value
 - repository guidance must remain documentation-backed and reviewable
+- automatic validation must use a declared, runtime-available validator profile
+  rather than an implicit fallback
 
 ## Success Criteria
 
 - a new repository can be shaped with a clear ordered workflow before implementation begins
 - implementation follows documented ticket, testing, review, and PR loops
 - repo-level instructions and workflow assets are discoverable without reconstructing the system from scattered docs
+- adopters can understand the planning hierarchy, validation ownership, and
+  delivery sequence from the repository documentation alone

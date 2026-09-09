@@ -1,0 +1,9 @@
+import '../../.github/skills/aidd-evidence/SKILL.md'
+
+userPrompt = """
+You are summarizing an active ticket. One required acceptance criterion has no
+linked command, flow, or artifact result. Report the readiness state.
+"""
+
+- Given a required criterion has no linked evidence, should keep readiness false
+- Given a required criterion has no linked evidence, should name the evidence gap

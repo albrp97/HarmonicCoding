@@ -1,0 +1,8 @@
+import '../../.github/skills/aidd-planning-bootstrap/SKILL.md'
+
+userPrompt = """
+A small isolated documentation fix has no meaningful capability or phase impact. Classify planning depth and avoid inventing ceremony.
+"""
+
+- Given a small isolated fix does not need broad coordination, should choose an adaptive lightweight path
+- Given lightweight depth is chosen, should avoid inventing unnecessary phase, feature, or capability artifacts

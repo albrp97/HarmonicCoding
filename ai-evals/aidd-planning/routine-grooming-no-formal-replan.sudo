@@ -1,0 +1,8 @@
+import '../../.github/skills/aidd-groom-backlog/SKILL.md'
+
+userPrompt = """
+The backlog contains a duplicate ticket title, unclear wording, and stale ordering, but no outcome, scope, capability, dependency, or risk changes. Groom it without formal replanning.
+"""
+
+- Given only routine hygiene changes are needed, should groom without triggering formal change control
+- Given grooming is routine, should preserve stable IDs and history

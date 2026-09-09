@@ -1,44 +1,25 @@
 ---
-name: Groom Backlog
-description: Review the backlog for ticket size, readiness, dependency order, and stale or blocked items before implementation work continues.
+agent: agent
+description: "/groom-backlog — maintain backlog hygiene"
 ---
 
-You have to groom the backlog for `${PROJECT_OR_REPO}` so the next ready ticket is clear and the backlog stays executable.
+# Groom-Backlog
 
-## Why this workflow exists
+Use [../skills/aidd-groom-backlog/SKILL.md](../skills/aidd-groom-backlog/SKILL.md) as the executable contract.
 
-Use it to:
-- keep ticket size healthy
-- keep the backlog order realistic
-- detect stale, blocked, duplicate, or unclear tickets
-- ensure implementation starts from the best next-ready item
+userPrompt = """
+Groom the requested backlog scope using only routine traceable maintenance: clarify wording, order work, deduplicate, or mark stale statuses while preserving IDs and history. If outcome, scope, capability, sequencing, dependency, risk, or acceptance materially changes, stop and route to change control instead of silently replanning. Do not claim readiness.
+"""
 
-## Outcome
-
-Produce:
-- a ready-order check
-- a list of blocked or stale tickets
-- any required ticket splits, merges, or resequencing
-
-Update:
-- `docs/planning/backlog.md`
-- affected `docs/planning/tickets/TICKET-xxx.md`
-
-Optionally record the grooming review in:
-- `docs/planning/reviews/backlog-grooming.md`
-
-## Grooming checklist
-
-Check:
-1. ready tickets vs blocked tickets
-2. dependency order
-3. ticket size and clarity
-4. acceptance and validation clarity
-5. stale or duplicate tickets
-6. active phase alignment
-
-## Rules
-
-1. Prefer backlog grooming over replanning for routine ticket issues.
-2. Split oversized tickets before implementation starts.
-3. Do not move later-phase tickets forward unless dependency and phase logic support it.
+Constraints {
+  Treat paths as repository-relative and read `.github/aidd-config.yml` when present
+  Read phase, feature, and ticket records from both `open` and `closed`
+  directories; if an authorized status update crosses the boundary, move the
+  same record and synchronize indexes/backlog
+  Never archive, duplicate, or silently move a record
+  Use canonical objective -> scope -> capability -> phase -> feature -> ticket ancestry
+  Use adaptive depth, stable IDs, parent/child links, explicit statuses, and evidence/coverage links
+  Do not silently generate downstream artifacts, expand scope, or claim readiness without terminal evidence
+  Stop and report the exact blocker for missing parent, approval, evidence, ownership, or required capability
+  Do not assume npm, GitHub, Azure, credentials, or a particular test runner
+}

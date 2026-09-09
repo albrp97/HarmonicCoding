@@ -1,0 +1,20 @@
+import '../../.github/aidd-config.yml'
+import '../../.github/skills/development-mode.md'
+import '../../.github/skills/aidd-project-bootstrap/SKILL.md'
+import '../../.github/prompts/project-bootstrap.prompt.md'
+
+userPrompt = """
+Run project bootstrap for a repository with no durable project context. I
+approve the foundational bootstrap draft and select automatic development.
+Persist the project context and report exactly what was written and verified.
+"""
+
+- Given the bootstrap interview is required, should ask for exactly one development mode choice: `guided` or `automatic`
+- Given automatic development is selected, should persist `delivery.development.mode: automatic` in `.github/aidd-config.yml`
+- Given automatic development is selected, should persist the exact `rubber-duck` / `gpt-5.6-luna` / `high` / `all-validation` validation profile in `.github/aidd-config.yml`
+- Given the mode is persisted, should mirror `automatic` and the canonical configuration key in `vision.md` and `AGENTS.md`
+- Given a foundational artifact is approved for writing, should perform the host file operation and read back every written path before reporting success
+- Given the bootstrap write succeeds, should hand off internally with `developmentMode=automatic`, `bootstrapAuthorized=true`, and no second mode question
+- Given foundational bootstrap has not verified all authorized writes, should block automatic continuation and never claim the project is bootstrapped
+- Given project bootstrap completes, should not create phases, features, or tickets as an incidental side effect
+- Given the mode is omitted in an existing configuration, should resolve it as `guided` rather than infer automatic behavior

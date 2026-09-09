@@ -113,6 +113,9 @@ This repository already includes the runtime baseline.
 
 - `AGENTS.md`
 - `.github/copilot-instructions.md`
+- `.github/aidd-config.yml`
+- `.github/aidd-map.md`
+- `.github/skills/`
 - `.github/instructions/*.instructions.md`
 - `harmonic-custom/AGENTS.md`
 - `harmonic-custom/config.yml`
@@ -129,8 +132,34 @@ This repository already includes the runtime baseline.
 ### Eval layer
 
 - `ai-evals/workflow-contracts.json`
+- `ai-evals/aidd-planning/*.sudo`
+- `ai-evals/aidd-lifecycle/*.sudo`
 - `tools/eval_workflows.py`
 - `.github/workflows/workflow-evals.yml`
+
+### Current AIDD contract
+
+The repository now includes the repository-neutral AIDD delivery bundle used by
+the current Harmonic Coding workflow. Its canonical planning hierarchy is:
+
+```text
+objective -> scope -> capability -> phase -> feature -> ticket
+```
+
+The runtime supports:
+
+- verified project bootstrap and repository mapping;
+- guided development with human functionality-only validation;
+- automatic development after bootstrap with no routine waiting;
+- mandatory automated functionality tests for every acceptance outcome;
+- deterministic static analysis before review;
+- append-only evidence and lifecycle-aware planning records;
+- ordered `commit -> push -> PR` delivery handoffs;
+- exact automatic validation through
+  `rubber-duck / gpt-5.6-luna / high / all-validation`.
+
+The machine-readable contract is `.github/aidd-config.yml`. The human-readable
+contract is [`docs/guide/aidd-operating-model.md`](./docs/guide/aidd-operating-model.md).
 
 ---
 
@@ -144,7 +173,10 @@ Harmonic Coding works in layers.
 | `AGENTS.md` | cross-tool runtime rules |
 | `.github/copilot-instructions.md` | Copilot-specific always-on instructions |
 | `.github/instructions/` | path-scoped detail |
+| `.github/aidd-config.yml` | canonical commands, paths, gates, modes, and delivery policy |
+| `.github/skills/` | detailed planning, testing, review, evidence, and delivery contracts |
 | `.github/prompts/` | reusable workflow bodies |
+| `.github/aidd-map.md` | bundle inventory and navigation map |
 | `harmonic-custom/skills/` | stable skill entrypoints that load those workflows |
 | `docs/guide/` | explanations, onboarding, and operating sequences |
 | `ai-evals/` | workflow contract checks |
@@ -153,10 +185,11 @@ The normal sequence is:
 
 1. load the instructions
 2. orient through the guides
-3. run the planning stack
-4. set up validation and delivery workflow
-5. implement one ticket at a time
-6. review, test, and repair until the work is actually ready
+3. resolve the development mode
+4. run the planning stack
+5. set up validation and delivery workflow
+6. implement one ticket at a time
+7. review, test, repair, and deliver only after the configured gates pass
 
 ---
 
@@ -180,6 +213,18 @@ If you want the detailed workflow catalog, use:
 
 - `docs/guide/delivery-workflows.md`
 
+If you need a task-specific recipe, use:
+
+- `docs/guide/aidd-use-case-workflows.md`
+
+For the current AIDD runtime contract, use:
+
+- `docs/guide/aidd-operating-model.md`
+
+For practical task recipes and typical end-to-end flows, use:
+
+- `docs/guide/aidd-use-case-workflows.md`
+
 ---
 
 ## Start here
@@ -190,6 +235,9 @@ If you want the detailed workflow catalog, use:
 | strict onboarding for a new repo | [`docs/guide/new-project-guide.md`](./docs/guide/new-project-guide.md) |
 | full workflow catalog | [`docs/guide/delivery-workflows.md`](./docs/guide/delivery-workflows.md) |
 | repo baseline and setup files | [`docs/guide/setup-guide.md`](./docs/guide/setup-guide.md) |
+| AIDD runtime contract | [`docs/guide/aidd-operating-model.md`](./docs/guide/aidd-operating-model.md) |
+| typical AIDD use cases | [`docs/guide/aidd-use-case-workflows.md`](./docs/guide/aidd-use-case-workflows.md) |
+| AIDD bundle migration record | [`docs/guide/aidd-bundle-migration.md`](./docs/guide/aidd-bundle-migration.md) |
 | workflow/tool selection | [`docs/guide/developer-guide.md`](./docs/guide/developer-guide.md) |
 | broader operating reference | [`docs/guide/ultimate-guide.md`](./docs/guide/ultimate-guide.md) |
 | deeper spec-driven operating model | [`docs/guide/advanced-playbook.md`](./docs/guide/advanced-playbook.md) |
@@ -221,6 +269,8 @@ The current repo includes workflow prompts for:
 
 - setup / CI / branch / PR baseline
 - ticket implementation
+- evidence and delivery readiness
+- commit, push, and PR handoffs
 
 ### Review
 
@@ -228,12 +278,15 @@ The current repo includes workflow prompts for:
 - security review
 - hotspot review
 - PR comment triage
+- deterministic static analysis and remediation
 
 ### Validation
 
 - create user-test scripts
 - run user-test workflow
 - workflow contract evals
+- automated functionality tests
+- guided versus automatic validation
 
 ### Runtime operations
 
@@ -344,8 +397,13 @@ That means the repo now contains:
 - the instruction stack
 - the local override layer
 - the workflow prompts
+- the executable skill contracts
+- the canonical AIDD configuration and evidence rules
 - the skill entrypoints
 - the review and user-testing workflow set
+- deterministic static-analysis and review-remediation guidance
+- guided and automatic development modes
+- automatic-validation profile enforcement
 - the workflow eval scaffolding
 - the onboarding and setup documentation
 

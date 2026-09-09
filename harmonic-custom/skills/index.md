@@ -16,3 +16,24 @@
 - `run-user-test` — execute a user-testing workflow and capture evidence and findings
 - `run-markdown-pipeline` — execute an ordered markdown task list using Harmonic Coding workflow rules
 - `pilot-runtime` — pilot the current runtime on real work and capture hardening actions
+
+## Core AIDD skill contracts
+
+The reusable contracts used by the current runtime live in `.github/skills/`.
+The most commonly routed contracts are:
+
+- `aidd-project-bootstrap` and `development-mode` — persist context and select
+  guided or automatic execution
+- `aidd-planning-bootstrap`, `aidd-create-repository-map`,
+  `aidd-create-capability-map`, `aidd-create-phases`,
+  `aidd-create-features`, and `aidd-create-tickets` — build the planning stack
+- `aidd-preimplementation-checklist`, `aidd-tdd`, `aidd-user-testing`, and
+  `aidd-evidence` — establish baseline, test, validation, and evidence gates
+- `aidd-static-analysis`, `aidd-review`, and `aidd-fix` — run deterministic
+  analysis and remediate introduced findings
+- `aidd-commit`, `aidd-push`, `aidd-pr`, `aidd-parallel`, and `aidd-pipeline` —
+  control delivery and delegation
+
+Use the wrappers in this directory for the repository's established aliases.
+Use the `.github/skills/` contracts when a workflow needs the full mode-aware
+and evidence-aware behavior.

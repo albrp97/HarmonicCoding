@@ -4,6 +4,13 @@
 
 This guide adds the missing operational layer between the research/manuals in this repo and the day-to-day work of defining, setting up, and shipping software. It is built around twenty-three reusable prompt files:
 
+Read [`aidd-operating-model.md`](./aidd-operating-model.md) for the shared
+runtime contract and [`aidd-use-case-workflows.md`](./aidd-use-case-workflows.md)
+for practical end-to-end recipes. The prompt list below describes the original
+Harmonic Coding workflow family; the newer AIDD skills and prompts extend it
+with canonical planning, evidence, static analysis, guided/automatic modes,
+and ordered delivery gates.
+
 - `.github/prompts/create-repository-map.prompt.md`
 - `.github/prompts/discover-project-objective.prompt.md`
 - `.github/prompts/discover-problem-users-success.prompt.md`

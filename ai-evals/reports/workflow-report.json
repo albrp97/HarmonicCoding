@@ -12,6 +12,16 @@
       "detail": ".github/copilot-instructions.md exists"
     },
     {
+      "name": "AIDD configuration exists",
+      "passed": true,
+      "detail": ".github/aidd-config.yml exists"
+    },
+    {
+      "name": "AIDD skill contracts exist",
+      "passed": true,
+      "detail": "53 matches for .github/skills/*/SKILL.md (min 20)"
+    },
+    {
       "name": "instruction files exist",
       "passed": true,
       "detail": "5 matches for .github/instructions/*.instructions.md (min 5)"
@@ -25,6 +35,21 @@
       "name": "new project guide is linked from README",
       "passed": true,
       "detail": "All required strings found in README.md"
+    },
+    {
+      "name": "AIDD operating documentation is linked from README",
+      "passed": true,
+      "detail": "All required strings found in README.md"
+    },
+    {
+      "name": "automatic validation profile is configured",
+      "passed": true,
+      "detail": "All required strings found in .github/aidd-config.yml"
+    },
+    {
+      "name": "canonical planning hierarchy is documented",
+      "passed": true,
+      "detail": "All required strings found in docs/guide/aidd-operating-model.md"
     },
     {
       "name": "delivery workflows mention prompt usage and skills",

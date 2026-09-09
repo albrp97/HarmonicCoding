@@ -11,6 +11,17 @@
       "path": ".github/copilot-instructions.md"
     },
     {
+      "name": "AIDD configuration exists",
+      "type": "file_exists",
+      "path": ".github/aidd-config.yml"
+    },
+    {
+      "name": "AIDD skill contracts exist",
+      "type": "glob_min",
+      "pattern": ".github/skills/*/SKILL.md",
+      "min": 20
+    },
+    {
       "name": "instruction files exist",
       "type": "glob_min",
       "pattern": ".github/instructions/*.instructions.md",
@@ -29,6 +40,37 @@
       "all": [
         "New Project Guide",
         "./docs/guide/new-project-guide.md"
+      ]
+    },
+    {
+      "name": "AIDD operating documentation is linked from README",
+      "type": "contains_all",
+      "path": "README.md",
+      "all": [
+        "aidd-operating-model.md",
+        "aidd-use-case-workflows.md",
+        "all-validation"
+      ]
+    },
+    {
+      "name": "automatic validation profile is configured",
+      "type": "contains_all",
+      "path": ".github/aidd-config.yml",
+      "all": [
+        "validator: rubber-duck",
+        "model: gpt-5.6-luna",
+        "reasoning_effort: high",
+        "scope: all-validation"
+      ]
+    },
+    {
+      "name": "canonical planning hierarchy is documented",
+      "type": "contains_all",
+      "path": "docs/guide/aidd-operating-model.md",
+      "all": [
+        "objective -> scope -> capability -> phase -> feature -> ticket",
+        "technical verification",
+        "automated functionality"
       ]
     },
     {

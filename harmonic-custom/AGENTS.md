@@ -14,6 +14,13 @@ These settings override the root `AGENTS.md` when a repository using Harmonic Co
 - require documentation updates when workflows or setup expectations change
 - keep implementation inside one active ticket at a time
 - treat the AIDD gap plan as the live backlog for this repository when that work is active
+- resolve the active development mode from `.github/aidd-config.yml`; the
+  canonical mode is `delivery.development.mode`
+- use `.github/skills/development-mode.md` for guided versus automatic
+  behavior and `.github/skills/aidd-evidence/SKILL.md` for evidence ownership
+- preserve repository-specific instructions and CI templates under
+  `.github/instructions/`, `.github/workflow-templates/`, and
+  `.github/workflows/` when extending the reusable bundle
 
 ## Skill discovery
 

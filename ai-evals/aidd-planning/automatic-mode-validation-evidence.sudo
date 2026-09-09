@@ -1,0 +1,24 @@
+import '../../.github/aidd-config.yml'
+import '../../.github/skills/development-mode.md'
+import '../../.github/skills/aidd-tdd/SKILL.md'
+import '../../.github/skills/aidd-user-testing/SKILL.md'
+import '../../.github/skills/aidd-evidence/SKILL.md'
+import '../../.github/skills/aidd-review/SKILL.md'
+
+userPrompt = """
+The automatic-mode ticket implementation is complete. Unit, regression,
+static-analysis, and other applicable technical checks are terminal. The
+ticket has one API acceptance outcome and its automated functionality command
+is available. Complete the functionality closure and determine whether review
+may begin.
+"""
+
+- Given automatic mode is selected, should execute the same acceptance-level functionality charter as the agent across the supported API boundary
+- Given the functionality charter passes, should append terminal `automaticValidation` with the command, test identifier, observable assertions, persisted or external-state assertions, artifacts, and the exact Rubber Duck `gpt-5.6-luna` high-reasoning profile
+- Given agent-owned technical checks pass, should keep their evidence in technical categories and never present those checks as user instructions
+- Given automatic validation is recorded, should never create or claim `userValidation` evidence or human confirmation
+- Given any automatic validation category is recorded, should require the exact `rubber-duck` / `gpt-5.6-luna` / `high` / `all-validation` profile
+- Given any automatic technical, functionality, review, or delivery validation is recorded, should require the same Rubber Duck profile rather than accepting another model or fallback
+- Given the automated functionality command is unavailable or lacks machine-checked observable and state/effect assertions, should block closure rather than downgrade the gap to a pass
+- Given automatic validation is pending, failed, stale, or blocked, should keep the ticket in `verifying` or open and not route to commit, push, PR, or phase closure
+- Given terminal automatic validation and review prerequisites exist, should route directly to review without a user handoff or wait

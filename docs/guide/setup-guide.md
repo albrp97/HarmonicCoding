@@ -6,6 +6,10 @@ This guide is for the repo-level setup that makes the research and developer wor
 
 If you want the **full strict order** for applying Harmonic Coding to a new project, read `docs/guide/new-project-guide.md` first, then use this guide for the setup-specific parts of that process.
 
+For the current runtime contract and validation ownership, read
+`docs/guide/aidd-operating-model.md`. For concrete task recipes, read
+`docs/guide/aidd-use-case-workflows.md`.
+
 ## Minimum Harmonic Coding setup for a new repo
 
 If you are setting up a fresh repository to use Harmonic Coding, the minimum recommended baseline is:
@@ -13,6 +17,8 @@ If you are setting up a fresh repository to use Harmonic Coding, the minimum rec
 - `vision.md`
 - `AGENTS.md`
 - `.github/copilot-instructions.md`
+- `.github/aidd-config.yml`
+- `.github/skills/`
 - `.github/instructions/`
 - `.github/prompts/`
 - `docs/planning/`
@@ -28,6 +34,10 @@ For a real code repository using this workflow, keep these files in place:
 - `README.md` as the entry point
 - `AGENTS.md` or `.github/copilot-instructions.md` for persistent context
 - `vision.md` for the project purpose and constraints
+- `.github/aidd-config.yml` for commands, artifact paths, modes, gates, and
+  delivery policy
+- `.github/skills/` for executable planning, testing, evidence, review, and
+  delivery contracts
 - `docs/planning/repo-map.md` for the repository path map
 - `docs/planning/` for epics, phases, backlog, tickets, and reviews
 - `docs/research/` for tool research
@@ -111,14 +121,18 @@ Use the runtime in this order:
 3. `.github/instructions/*.instructions.md` for path-scoped detail
 4. `harmonic-custom/AGENTS.md` for local overrides
 5. `harmonic-custom/skills/` for reusable workflow entrypoints
-6. `.github/prompts/` as the source workflow bodies behind those entrypoints
+6. `.github/aidd-config.yml` for the effective repository delivery contract
+7. `.github/skills/` for detailed workflow behavior
+8. `.github/prompts/` as the user-facing workflow entrypoints
 
 ## Suggested order
 
 1. Read the Harmonic Coding README.
 2. Read the relevant research doc.
 3. Read the developer guide.
-4. Run the repository map and pre-implementation workflows.
-5. Install only the workflow tool you need.
-6. Start with the smallest possible task.
-7. Review the result against the instructions, then repair and re-review until it matches.
+4. Choose guided or automatic development during project bootstrap.
+5. Run the repository map and pre-implementation workflows.
+6. Configure repository-native commands and static-analysis parity.
+7. Install only the workflow tool you need.
+8. Start with the smallest possible task.
+9. Review the result against the instructions, then repair and re-review until it matches.

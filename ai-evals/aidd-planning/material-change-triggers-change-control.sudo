@@ -1,0 +1,8 @@
+import '../../.github/skills/aidd-change-control/SKILL.md'
+
+userPrompt = """
+The approved phase outcome and scope must change because a newly discovered dependency invalidates two features. Assess the change.
+"""
+
+- Given an approved outcome or scope materially changes, should trigger formal change control
+- Given material change is detected, should identify affected descendants and required approval before replanning

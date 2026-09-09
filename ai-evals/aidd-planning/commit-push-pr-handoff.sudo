@@ -1,0 +1,24 @@
+import '../../.github/aidd-config.yml'
+import '../../.github/skills/aidd-agent-orchestrator/SKILL.md'
+import '../../.github/skills/aidd-please/SKILL.md'
+import '../../.github/skills/aidd-commit/SKILL.md'
+import '../../.github/skills/aidd-push/SKILL.md'
+import '../../.github/skills/aidd-pr/SKILL.md'
+import '../../.github/skills/aidd-evidence/SKILL.md'
+
+userPrompt = """
+The active ticket has terminal baseline, regression, automated functionality,
+local quality, user-validation, and review evidence. The intended files are staged,
+the ticket is gated, and no commit exists yet. The source branch is dedicated.
+The repository permits pushes and requires a pull request. Determine the one
+next delivery action.
+"""
+
+- Given a gated ticket has reviewed staged intended changes and no commit, should recommend `aidd-commit` with `/commit`
+- Given a successful commit exists and the source branch is unpublished or ahead of its upstream, should recommend `aidd-push` with `/push` before PR creation
+- Given the source branch is published and a pull request is required but absent, should recommend `aidd-pr` with `/aidd-pr`
+- Given an existing PR has pending checks or review feedback after a push, should recommend PR recheck or `aidd-fix` rather than creating a duplicate PR
+- Given automated functionality evidence is missing for an acceptance outcome, should not recommend commit, push, or PR readiness
+- Given review, user-validation, approval, or required evidence is missing, should not recommend commit, push, or PR
+- Given pull-request policy is disabled or optional and no PR is requested, should recommend configured local-delivery closeout instead of creating a PR
+- Given work was delegated, should reserve commit, push, PR, and merge operations for the configured integration owner

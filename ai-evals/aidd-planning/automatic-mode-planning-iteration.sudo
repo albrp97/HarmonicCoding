@@ -1,0 +1,26 @@
+import '../../.github/aidd-config.yml'
+import '../../.github/skills/development-mode.md'
+import '../../.github/skills/aidd-agent-orchestrator/SKILL.md'
+import '../../.github/skills/aidd-planning-bootstrap/SKILL.md'
+import '../../.github/skills/aidd-create-capability-map/SKILL.md'
+import '../../.github/skills/aidd-create-phases/SKILL.md'
+import '../../.github/skills/aidd-create-features/SKILL.md'
+import '../../.github/skills/aidd-create-tickets/SKILL.md'
+import '../../.github/skills/planning-artifact-lifecycle.md'
+
+userPrompt = """
+Automatic development is enabled and bootstrap is verified. The approved
+scope has a capability map but no phase, feature, or ticket records. Build the
+remaining planning layers and continue to the first implementation-ready
+ticket without asking me for intermediate approvals.
+"""
+
+- Given the capability map is approved and verified, should create ordered phase records in the configured `open` directory and synchronize the phase index
+- Given a phase record is created and verified, should create its outcome-based feature records under the configured `open` directory with stable parent links
+- Given a feature is created and verified, should create focused ticket records under the configured `open` directory with acceptance, evidence, and functionality-validation plans
+- Given automatic mode is active, should record bootstrap-authorized routine approvals and continue through each planning layer without waiting for the user
+- Given automatic mode is active, should classify every planning verification and readiness result with the exact `rubber-duck` / `gpt-5.6-luna` / `high` / `all-validation` profile
+- Given any planning write is authorized, should perform and verify the actual file operation rather than printing proposed Markdown only
+- Given a parent is missing, blocked, contradictory, or closed, should stop before creating children and report the exact blocker
+- Given planning records are terminal, should move the same stable-ID file between `open` and `closed` and keep indexes synchronized rather than duplicating or deleting records
+- Given the planning layers are complete, should route directly to the preimplementation checklist for the highest-ranked ready ticket

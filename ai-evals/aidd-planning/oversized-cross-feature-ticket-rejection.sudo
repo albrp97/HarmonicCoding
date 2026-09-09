@@ -1,0 +1,8 @@
+import '../../.github/skills/aidd-create-tickets/SKILL.md'
+
+userPrompt = """
+The request combines database migration work from FEAT-1 with UI redesign work from FEAT-2 into one ticket. Decompose only if each ticket can remain within one feature.
+"""
+
+- Given requested work spans multiple features, should reject the combined ticket or split it by parent feature
+- Given a ticket is oversized for independent verification, should report the scope boundary and avoid generating it

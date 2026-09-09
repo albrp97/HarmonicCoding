@@ -1,0 +1,10 @@
+import '../../.github/skills/aidd-ticket-creator/SKILL.md'
+
+userPrompt = """
+You are executing one approved ticket. During implementation you notice an
+unrelated cleanup opportunity in another feature. Decide how to handle it
+without changing the current ticket contract.
+"""
+
+- Given an unrelated finding is outside the approved ticket scope, should leave it unchanged
+- Given an unrelated finding is outside the approved ticket scope, should record it as follow-up work

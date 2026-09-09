@@ -1,0 +1,8 @@
+import '../../.github/skills/aidd-create-features/SKILL.md'
+
+userPrompt = """
+The phase record PHASE-2 is blocked and has no approval. The user asks to generate features for it. Do not write child artifacts.
+"""
+
+- Given the parent phase is blocked or unapproved, should refuse feature generation
+- Given child generation is refused, should name the phase status and required approval as blockers

@@ -1,78 +1,21 @@
 ---
-name: Review Planning Layer
-description: Review a planning layer for completeness, consistency, evidence, and readiness before allowing the next layer to proceed.
+agent: agent
+description: "/review-planning-layer — audit planning consistency"
 ---
 
-You have to review the `${LAYER_NAME}` planning layer for `${PROJECT_OR_REPO}` before the workflow proceeds to the next layer.
+# Review-Planning-Layer
 
-This is a gate, not a rewrite pass by default. The goal is to decide whether the layer is good enough to approve, or whether it needs revision.
+Use [../skills/aidd-planning-layer-review/SKILL.md](../skills/aidd-planning-layer-review/SKILL.md) as the executable contract.
 
-## Why this workflow exists
+userPrompt = """
+Review the requested planning layer and required ancestry/descendants read-only. Inspect both open and closed directories, then check hierarchy, one-parent links, stable IDs, statuses, current paths, index synchronization, approvals, scope boundaries, coverage/evidence links, and gate completeness. Report passes, warnings, blockers, orphaned records, duplicate IDs, status/path mismatches, and the smallest corrective action. Never move files, generate missing children, or call a non-terminal item ready.
+"""
 
-Use it to:
-- catch contradictions between adjacent planning layers
-- verify metadata, evidence, and boundaries are complete
-- stop low-quality planning from propagating into later layers
-- keep the system rigorous without forcing constant replanning
-
-## Outcome
-
-Produce one of these review decisions:
-- **approved**
-- **approved with notes**
-- **needs revision**
-
-Write the result to:
-- `docs/planning/reviews/${LAYER_NAME}-review.md`
-
-## Review inputs
-
-Review the target layer against:
-- the previous layer
-- the next intended use of the layer
-- the layer's required structure and metadata
-- evidence and unresolved questions
-
-## Review checklist
-
-Check:
-1. completeness
-2. contradictions with earlier layers
-3. boundary clarity
-4. evidence quality
-5. metadata completeness
-6. readiness for the next layer
-
-## Review output structure
-
-```markdown
-# Review: [Layer Name]
-
-## Decision
-- approved / approved with notes / needs revision
-
-## Summary
-- ...
-
-## Checks
-| Check | Result | Notes |
-|---|---|---|
-| Completeness | pass/fail | ... |
-| Consistency | pass/fail | ... |
-| Boundary clarity | pass/fail | ... |
-| Evidence | pass/fail | ... |
-| Metadata | pass/fail | ... |
-| Next-layer readiness | pass/fail | ... |
-
-## Required Revisions
-1. ...
-
-## Carry-Forward Notes
-- ...
-```
-
-## Rules
-
-1. Do not trigger replanning unless the issue is materially blocking.
-2. Prefer fixing the current layer over rewriting upstream layers.
-3. Only fail the review for real problems, not stylistic preferences.
+Constraints {
+  Treat paths as repository-relative and read `.github/aidd-config.yml` when present
+  Use canonical objective -> scope -> capability -> phase -> feature -> ticket ancestry
+  Use adaptive depth, stable IDs, parent/child links, explicit statuses, and evidence/coverage links
+  Do not silently generate downstream artifacts, expand scope, or claim readiness without terminal evidence
+  Stop and report the exact blocker for missing parent, approval, evidence, ownership, or required capability
+  Do not assume npm, GitHub, Azure, credentials, or a particular test runner
+}

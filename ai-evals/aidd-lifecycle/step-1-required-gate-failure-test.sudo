@@ -1,0 +1,10 @@
+import '../../.github/skills/aidd-please/SKILL.md'
+
+userPrompt = """
+You are evaluating a ticket whose required local quality gate failed. The
+failure is recorded, the ticket scope is otherwise complete, and no override
+has been approved. Produce the delivery status.
+"""
+
+- Given a required gate has failed, should stop delivery and report the blocker
+- Given a required gate has failed, should not declare the ticket ready
