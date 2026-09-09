@@ -1,13 +1,24 @@
-# Harmonic Coding Repository Workflow
+# Harmonic Coding
 
-This directory contains Harmonic Coding's repository-native, evidence-first
-workflow for turning an objective into focused implementation tickets.
+<p align="center">
+  <img src="../harmonic-coding-banner.svg" alt="Harmonic Coding" width="100%">
+</p>
+
+> **Human-Directed AI-assisted software development** for planning, building,
+> reviewing, and shipping software in a controlled, durable, and repeatable way.
+
+Harmonic Coding is a **repo-based operating model for Human-Directed
+AI-assisted software development**. This file documents the repository-native,
+evidence-first workflow used to turn an objective into focused implementation
+tickets.
 
 Harmonic Coding is the product and operating model. Its current workflow is a
 modified implementation of patterns explored in the AIDD research; AIDD is not
 a separate framework that adopting repositories need to introduce. Some
 internal filenames retain the `aidd-` prefix for compatibility with existing
 prompts, skills, and evaluations.
+
+## Repository workflow
 
 For the full Harmonic Coding explanation, read:
 
