@@ -74,6 +74,25 @@ security, remote-check, or merge-protection gates. The configured profile
 declares the requirement; the runtime must separately expose an available
 matching `rubber-duck` validator capability.
 
+### Explicit user delivery directives
+
+An explicit current user instruction to commit, stage and commit, push, or
+commit and push overrides repository workflow gates such as missing evidence,
+review, validation, approval, lifecycle readiness, dedicated-branch policy, or
+clean-worktree preferences. Before acting, issue one concise warning that names
+the bypassed gates and confirm once when the user has not already acknowledged
+the risk. After confirmation, perform the requested operation and record the
+gates as `userDirectiveOverride`; never misreport them as passed.
+
+"Commit everything" and equivalent wording authorizes staging all current
+changes, including untracked files, after showing the path list and checking
+for secrets. It does not authorize secret exposure, force push, history
+rewriting, deletion, or another destructive action unless that exact action is
+separately requested. Missing credentials or remotes, provider or
+branch-protection rejection, and impossible Git states remain actual blockers.
+These override rules apply to delivery side effects only; they do not make a
+ticket validated, reviewed, complete, or eligible for lifecycle closeout.
+
 ## Canonical planning hierarchy
 
 Use these concepts consistently:
@@ -185,6 +204,9 @@ For a new repository or broad initiative, use this order:
     pull-request policy requires a PR, or recheck the existing PR after every
     new push. Provider, branch, credential, remote-check, approval, and merge
     blockers remain binding in both modes.
+    When the user explicitly directs commit or push before readiness, follow
+    the explicit-user-directive policy above instead of refusing because
+    workflow evidence or approval is missing.
 11. **Close and learn:** load `clean-pr-branch` and `aidd-phase-feedback`; use
     `aidd-change-control` for material scope or dependency changes and
     `aidd-log` for significant outcomes. Move the same terminal ticket,
@@ -335,8 +357,10 @@ capability map.
   duplicate the file, or close a parent while required children remain open.
 - When reopening work, move the unchanged-ID record from `closed/` to `open/`
   before generating children or resuming implementation.
-- Do not commit or push before configured approval, evidence, review, and gate
-  checks are satisfied. Do not create a PR for an unpublished branch.
+- Do not autonomously commit or push before configured approval, evidence,
+  review, and gate checks are satisfied. A confirmed explicit user directive
+  overrides those workflow gates, with warnings and bypass evidence recorded.
+  Do not create a PR for an unpublished branch.
 - Always provide the context-aware next-step and skill handoff described above;
   a completed response still recommends the next permitted workflow action or
   explicitly states that approval or a blocker must be resolved first.

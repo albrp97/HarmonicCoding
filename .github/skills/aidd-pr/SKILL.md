@@ -1,10 +1,18 @@
 ---
 name: aidd-pr
-description: Manage provider-aware pull-request lifecycle and safe review-thread triage with evidence, checks, approvals, and feedback-loop gates.
+description: Manage provider-aware pull-request lifecycle and safe review-thread triage with evidence, checks, approvals, and feedback-loop gates. Use when creating, monitoring, repairing, or closing out a pull request.
 compatibility: Requires git and the configured provider adapter; GitHub operations require authenticated gh access.
 ---
 
+import ../lifecycle-interface.md
+
 # Pull Request Lifecycle
+
+```sudolang
+Lifecycle {
+  profile = providerLifecycle
+}
+```
 
 Separate provider-neutral readiness from provider-specific operations. The
 GitHub GraphQL behavior below is an adapter; other providers must supply the

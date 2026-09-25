@@ -17,3 +17,21 @@ bootstrap artifacts or index updates, verifies their paths, and reports any
 failed write as blocked. It does not implement, commit, push, merge, or
 silently generate downstream artifacts. A `write` request without a
 recoverable approved update is blocked.
+
+## Commands
+
+```sudolang
+Commands {
+  /planning-bootstrap [request]
+  - inspect or reconcile planning context; persist only after configured approval
+
+  /planning-bootstrap draft [request]
+  - produce a planning proposal without writing
+
+  /planning-bootstrap status [request]
+  - report planning artifacts and inconsistencies without writing
+
+  /planning-bootstrap write [request]
+  - persist the previously approved bootstrap artifacts and verify each path
+}
+```

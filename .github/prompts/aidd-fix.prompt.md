@@ -37,7 +37,9 @@ Constraints {
     is pending or failed; append the result to evidence before closure.
   Run `/review` after terminal mode-appropriate validation and before
     recommending `/commit`.
-  Do not commit or push before review, readiness evidence, and configured approval.
+  Do not autonomously commit or push before review, readiness evidence, and
+  configured approval. A confirmed explicit user directive is handled by
+  `aidd-commit` or `aidd-push` with bypass warnings recorded.
   In automatic mode, bootstrap authorization supplies routine approval but does
     not bypass security, branch, provider, remote-check, merge, or unavailable
     tooling blockers.

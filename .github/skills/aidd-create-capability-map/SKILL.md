@@ -3,6 +3,8 @@ name: aidd-create-capability-map
 description: Derive a capability map from an approved objective, scope, and repository map. Use before phase or feature planning.
 ---
 
+import ../planning-skill-interface.md
+
 # aidd-create-capability-map
 
 Connect desired outcomes to evidenced product or operational capabilities.
@@ -14,35 +16,26 @@ continues.
 ## Contract
 
 ```sudolang
-PlanningSkillContract {
-  mode: draft | review | write
-  inputs[]
-  outputs[]
-  filesRead[]
-  filesWritten[]
-  writeResults[]
-  sideEffects[]
-  owner
-  approvalConditions[]
-  stopConditions[]
-  requiredEvidence[]
-  failureAndBlockerBehavior
-  mayImplement = false
-  mayCommit = false
-  mayPush = false
-  mayMerge = false
+Lifecycle {
+  profile = planningMutation
+}
+
+PlanningSkill {
+  profile = planningMutation
+  layer = capability
+  parentLayers = [objective, scope, repositoryMap]
+  childLayers = [phase, feature]
+  writableArtifacts = [capabilityMap]
+  mode = inspect | draft | write
 }
 ```
 
 ## Inputs
 
 - Repository root and the relevant approved planning artifact IDs.
-- `.github/aidd-config.yml` when present; its artifact paths, vocabulary, statuses, depth, and approval rules override defaults.
 - The configured capability-map path
   (`delivery.artifacts.capability_map`, normally
   `docs/specs/capability-map.md`).
-- Existing ancestor/child records, repository map, requirements, decisions, and evidence available at configured paths.
-- User request and any explicitly supplied constraints; unknowns remain unresolved.
 
 ## Outputs
 
@@ -50,8 +43,6 @@ PlanningSkillContract {
   configured capability-map file in `write` mode after explicit approval.
   Returning the map in chat without writing the configured path is not
   completion.
-- Stable IDs using configured prefixes (`OBJ`, `SCOPE`, `CAP`, `PHASE`, `FEAT`, `TICKET`), explicit status, parent/child links, and coverage/evidence links.
-- A concise readiness, approval, warning, or blocker report; no implied downstream work.
 
 ```sudolang
 ArtifactWriteResult {
@@ -61,30 +52,6 @@ ArtifactWriteResult {
   reason
 }
 ```
-
-## Side effects and ownership
-
-- This skill owns only the planning layer named in its title and its review/report output.
-- It may write only the configured capability-map artifact in `write` mode
-  after the caller authorizes mutation; otherwise it is read-only.
-- It never owns implementation, branches, commits, pushes, merges, provider operations, or delivery readiness.
-- Every write records owner, reason, source/evidence links, timestamp or revision, and affected IDs; preserve history rather than overwrite it.
-
-## Boundaries
-
-- Canonical hierarchy is **objective -> scope -> capability -> phase -> feature -> ticket**.
-- Use adaptive depth: lightweight for a small fix or documentation change, standard for a meaningful change, full for a broad initiative; never invent layers merely for ceremony.
-- A child requires one existing, unblocked, approved parent. No silent downstream generation, fan-out, or scope expansion.
-- Preserve stable IDs on rename; maintain explicit statuses (`draft`, `confirmed`, `needs-review`, `blocked`, `complete`) and valid transitions.
-- Keep requirements observable and implementation-agnostic. Reject cross-parent or oversized work when it cannot be independently verified.
-
-## Metadata and traceability
-
-Every artifact or report must include: ID, title, status, parent ID(s), objective/scope ancestry, capability/phase/feature links as applicable, owner, source paths, dependencies, risks, non-goals, affected surfaces, approval state, evidence/coverage links, and last-updated revision or timestamp. A ticket is traceable only when it links back to its objective and forward to requirements, protected behaviors, gates, and an evidence path.
-
-## Failure and blocker behavior
-
-Missing parent, approval, evidence, command, ownership, or required capability is a blocker or coverage gap—not a pass. Stop before child generation or readiness claims, name the exact missing input and affected IDs, and propose the smallest next action. Material changes route to `aidd-change-control`; routine corrections must not masquerade as a replan.
 
 ## Process
 
@@ -121,8 +88,6 @@ directory is part of the approved write; a response code block is not.
 
 ```sudolang
 Constraints {
-  Read configured artifacts and applicable ancestors before proposing changes
-  Do not claim readiness without terminal evidence for every required gate
   In automatic mode, do not classify map coverage or readiness without the
     exact Rubber Duck `gpt-5.6-luna` high-reasoning `all-validation` profile
   Do not create or modify artifacts outside the named planning layer

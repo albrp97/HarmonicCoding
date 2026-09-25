@@ -76,7 +76,9 @@ Constraints {
   Execute only the current approved ticket.
   Do not use generic npm, Vitest, Riteway, browser, or service commands without
   repository evidence.
-  Do not commit or push before configured readiness checks and evidence exist.
+  Do not autonomously commit or push before configured readiness checks and
+  evidence exist. A confirmed explicit user directive is handled by
+  `aidd-commit` or `aidd-push` with bypass warnings recorded.
   Do not create a PR before the source branch is published.
   Do not turn unavailable coverage into a successful result.
   Do not treat unit or regression tests as a substitute for the required

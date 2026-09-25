@@ -13,6 +13,41 @@ gate, and static-analysis settings. This prevents guided-only
 mode while preserving branch, provider, credential, security, remote-check,
 and merge-protection gates.
 
+## Explicit user delivery directives
+
+The selected mode controls normal autonomous behavior. It does not overrule an
+explicit current user instruction to commit, stage and commit, push, or commit
+and push current work.
+
+Resolve `delivery.version_control.user_directive_override` after the normal
+mode policy. When it is enabled and required evidence, review, validation,
+approval, lifecycle state, or branch conventions are incomplete:
+
+1. inspect the exact requested scope and list the missing, failed, stale, or
+   bypassed gates in one concise warning;
+2. ask for confirmation once when the user has not already acknowledged the
+   warning or explicitly said to proceed despite missing gates;
+3. after confirmation, perform the requested commit or push instead of
+   returning a workflow blocker;
+4. record every bypassed gate as `userDirectiveOverride`, never as passed
+   evidence;
+5. keep ticket readiness and lifecycle closeout separate, because committing
+   or pushing under override does not make missing validation pass.
+
+An explicit request to "commit everything", "stage and commit everything", or
+"commit and push everything" authorizes staging all current repository changes,
+including untracked files, after showing the path list and checking for secrets.
+It does not authorize secret exposure, history rewriting, force push, deletion,
+or another destructive operation unless that exact operation is separately
+requested.
+
+Workflow gates are advisory under a confirmed explicit directive. Actual
+inability remains blocking: missing credentials, a missing remote, provider or
+branch-protection rejection, unresolved Git state that prevents the operation,
+or a secret-bearing path that cannot safely be included. Attempt the requested
+non-destructive operation when possible and report an external rejection from
+observed output rather than predicting it from repository policy.
+
 ## Mode semantics
 
 ### Guided

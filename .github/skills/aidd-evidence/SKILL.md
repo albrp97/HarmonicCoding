@@ -3,7 +3,15 @@ name: aidd-evidence
 description: Maintain an append-only delivery evidence record for an active phase, feature, or ticket. Use during baseline, implementation, verification, review, and PR readiness.
 ---
 
+import ../lifecycle-interface.md
+
 # Delivery Evidence
+
+```sudolang
+Lifecycle {
+  profile = evidenceMutation
+}
+```
 
 Maintain the active ticket's evidence record independently from the global
 changelog. The record must make a delivery claim reproducible: identify the
@@ -18,62 +26,10 @@ It does not mean that the check passed or is optional.
 Apply [../development-mode.md](../development-mode.md) when deciding which
 validation gate and owner apply to the active context.
 
-## Contract
+## Evidence schema
 
-```sudolang
-EvidenceStatus = passed | passedWithConcerns | failed | blocked | skippedWithReason
-
-ValidationProfile {
-  validator
-  model
-  reasoningEffort
-  scope
-}
-
-ValidatorCapability {
-  validator
-  models[]
-  reasoningEfforts[]
-  scopes[]
-  available
-}
-
-EvidenceEntry {
-  id
-  timestamp
-  phase
-  feature
-  ticket
-  requirementOrFlow
-  category // planning | baseline | implementation | smoke | unit | regression | fixture | acquisition | contract | integration | migration | deployment | security | qualityGate | functionality | automatedFunctionality | automaticValidation | userValidation | staticAnalysis | gate | review | commit | push | pr
-  owner // agent | user | system
-  validationProfile // required for automatic-mode validation entries
-  planningLayer // objective | scope | capability | phase | feature | ticket | null
-  parentArtifact
-  sourceReferences[]
-  commandOrSteps
-  automated
-  testId
-  systemBoundary
-  assertions[]
-  expected
-  observed
-  status: EvidenceStatus
-  artifacts[]
-  failure
-  fix
-  blocker
-  acceptedWarning
-}
-
-EvidenceRecord {
-  context
-  planningChain
-  entries[]
-  openBlockers[]
-  readiness
-}
-```
+Load [schema](./references/schema.md) when initializing or validating evidence
+records and entries.
 
 ## Storage
 

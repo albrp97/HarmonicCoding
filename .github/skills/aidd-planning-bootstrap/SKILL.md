@@ -3,46 +3,37 @@ name: aidd-planning-bootstrap
 description: Initialize or reconcile a repository planning system from objective, scope, maps, and delivery configuration. Use when planning artifacts are absent, stale, or inconsistent.
 ---
 
+import ../planning-skill-interface.md
+
 # aidd-planning-bootstrap
 
 Establish the minimum trustworthy planning context before any downstream artifact is generated.
 
-Apply [../planning-artifact-lifecycle.md](../planning-artifact-lifecycle.md)
-when reconciling phase, feature, and ticket directories and indexes.
 Apply [../development-mode.md](../development-mode.md) when deciding whether
 the reconciled planning context waits for approval or continues automatically.
 
 ## Contract
 
 ```sudolang
-PlanningSkillContract {
-  mode: inspect | draft | status | write
-  inputs[]
-  outputs[]
-  filesRead[]
-  filesWritten[]
-  writeResults[]
-  sideEffects[]
-  owner
-  approvalConditions[]
-  stopConditions[]
-  requiredEvidence[]
-  failureAndBlockerBehavior
-  mayImplement = false
-  mayCommit = false
-  mayPush = false
-  mayMerge = false
+Lifecycle {
+  profile = planningMutation
+}
+
+PlanningSkill {
+  profile = planningMutation
+  layer = planningSystem
+  parentLayers = [repositoryContext]
+  childLayers = [objective, scope, capability, phase, feature, ticket]
+  writableArtifacts = [configuredPlanningScaffolding]
+  mode = inspect | draft | write
 }
 ```
 
 ## Inputs
 
 - Repository root and the relevant approved planning artifact IDs.
-- `.github/aidd-config.yml` when present; its artifact paths, vocabulary, statuses, depth, and approval rules override defaults.
-- Existing ancestor/child records, repository map, requirements, decisions, and evidence available at configured paths.
 - Configured phase, feature, and ticket indexes plus both `open` and `closed`
   directories for each layer.
-- User request and any explicitly supplied constraints; unknowns remain unresolved.
 - The selected `delivery.development.mode`, defaulting to `guided` when absent.
 
 ## Outputs
@@ -51,10 +42,8 @@ PlanningSkillContract {
   persist only the explicitly named and approved bootstrap artifacts or index
   updates using repository file operations; never substitute response content
   for a file write.
-- Stable IDs using configured prefixes (`OBJ`, `SCOPE`, `CAP`, `PHASE`, `FEAT`, `TICKET`), explicit status, parent/child links, and coverage/evidence links.
 - A reconciled report of each record's status, current path, index entry, and
   any duplicate, orphaned, or status/path mismatch.
-- A concise readiness, approval, warning, or blocker report; no implied downstream work.
 
 ```sudolang
 ArtifactWriteResult {
@@ -64,30 +53,6 @@ ArtifactWriteResult {
   reason
 }
 ```
-
-## Side effects and ownership
-
-- This skill owns only the planning layer named in its title and its review/report output.
-- It may write only configured planning artifacts in `write` mode after the
-  caller authorizes mutation; otherwise it is read-only.
-- It never owns implementation, branches, commits, pushes, merges, provider operations, or delivery readiness.
-- Every write records owner, reason, source/evidence links, timestamp or revision, and affected IDs; preserve history rather than overwrite it.
-
-## Boundaries
-
-- Canonical hierarchy is **objective -> scope -> capability -> phase -> feature -> ticket**.
-- Use adaptive depth: lightweight for a small fix or documentation change, standard for a meaningful change, full for a broad initiative; never invent layers merely for ceremony.
-- A child requires one existing, unblocked, approved parent. No silent downstream generation, fan-out, or scope expansion.
-- Preserve stable IDs on rename; maintain explicit statuses (`draft`, `confirmed`, `needs-review`, `blocked`, `complete`) and valid transitions.
-- Keep requirements observable and implementation-agnostic. Reject cross-parent or oversized work when it cannot be independently verified.
-
-## Metadata and traceability
-
-Every artifact or report must include: ID, title, status, parent ID(s), objective/scope ancestry, capability/phase/feature links as applicable, owner, source paths, dependencies, risks, non-goals, affected surfaces, approval state, evidence/coverage links, and last-updated revision or timestamp. A ticket is traceable only when it links back to its objective and forward to requirements, protected behaviors, gates, and an evidence path.
-
-## Failure and blocker behavior
-
-Missing parent, approval, evidence, command, ownership, or required capability is a blocker or coverage gap—not a pass. Stop before child generation or readiness claims, name the exact missing input and affected IDs, and propose the smallest next action. Material changes route to `aidd-change-control`; routine corrections must not masquerade as a replan.
 
 ## Process
 
@@ -134,10 +99,8 @@ indexes or reconciliation output.
 
 ```sudolang
 Constraints {
-  Read configured artifacts and applicable ancestors before proposing changes
   Reconcile open/closed directories and indexes before downstream planning
   Do not leave a record duplicated in both directories or indexed at a stale path
-  Do not claim readiness without terminal evidence for every required gate
   In automatic mode, do not classify planning verification or readiness
     without the exact Rubber Duck `gpt-5.6-luna` high-reasoning
     `all-validation` profile

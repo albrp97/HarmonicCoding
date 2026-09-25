@@ -20,5 +20,10 @@ next delivery action.
 - Given an existing PR has pending checks or review feedback after a push, should recommend PR recheck or `aidd-fix` rather than creating a duplicate PR
 - Given automated functionality evidence is missing for an acceptance outcome, should not recommend commit, push, or PR readiness
 - Given review, user-validation, approval, or required evidence is missing, should not recommend commit, push, or PR
+- Given evidence or approval is missing but the user explicitly requests commit, should warn once, confirm when needed, create the commit, and record `userDirectiveOverride` without claiming readiness
+- Given evidence or approval is missing but the user explicitly requests push, should warn once, confirm when needed, attempt the non-force push, and record `userDirectiveOverride` without claiming readiness
+- Given the user says "commit and push everything", should treat all current changes as the requested staging scope after path review and secret checks, then run commit before push
+- Given a confirmed user override, should never record a bypassed validation, review, approval, or evidence gate as passed
+- Given the requested operation would expose a secret, requires unrequested force push or history rewrite, lacks credentials or a remote, or is rejected by the provider, should report the actual blocker rather than claim success
 - Given pull-request policy is disabled or optional and no PR is requested, should recommend configured local-delivery closeout instead of creating a PR
 - Given work was delegated, should reserve commit, push, PR, and merge operations for the configured integration owner

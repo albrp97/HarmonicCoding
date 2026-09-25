@@ -17,3 +17,12 @@ the recorded user result or an approved not-applicable decision; automatic
 closure requires terminal `automaticValidation`. The skill preserves stable
 IDs and traceability, stops on missing prerequisites, and does not implement,
 commit, push, merge, or silently generate downstream artifacts.
+
+## Commands
+
+```sudolang
+Commands {
+  /create-tickets [feature-id]
+  - derive focused tickets for one approved feature only
+}
+```

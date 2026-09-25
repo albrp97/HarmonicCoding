@@ -40,6 +40,21 @@ Existing `.github/instructions/`, workflow templates, and CI workflows remain
 repository-specific extensions. The Harmonic Coding workflow does not replace
 them.
 
+Skill contracts are normalized through:
+
+- `.github/skills/lifecycle-interface.md` for side effects, evidence,
+  approvals, stops, dependencies, and delivery permissions;
+- `.github/skills/planning-skill-interface.md` for shared planning ownership
+  and lifecycle behavior;
+- `.github/skills/workflow-interface.md` for domain-only inputs, outputs,
+  risks, evidence, and no-delivery-side-effect boundaries.
+
+Large skills keep only activation-critical behavior in `SKILL.md` and move
+detailed schemas, control flow, templates, and examples into explicitly linked
+`references/` files. Run
+`python .github/skills/aidd-upskill/scripts/validate-skills.py .github/skills`
+after changing the skill library.
+
 ## Canonical planning model
 
 New planning work uses this hierarchy:
@@ -149,6 +164,29 @@ through `delivery.mode_overrides.automatic`. It does not disable security,
 credential, branch, provider, remote-check, merge-protection, or unavailable
 tool gates.
 
+## User-directed delivery override
+
+Evidence-first delivery remains the autonomous default, but the user retains
+final authority over ordinary commit and push timing. A direct instruction to
+commit, stage and commit, push, or commit and push overrides incomplete
+workflow evidence, review, validation, approval, ticket status, dedicated
+branch policy, and clean-worktree preferences.
+
+The agent first gives one concise warning naming the missing, failed, stale, or
+bypassed gates. If the user has not already acknowledged those risks, the
+agent asks for confirmation once. After confirmation it performs the requested
+operation and records `userDirectiveOverride` evidence. Bypassed checks remain
+missing or failed; they are never rewritten as passes, and the ticket does not
+become complete merely because a commit or push exists.
+
+An explicit "commit everything" request authorizes staging all current changes,
+including untracked files, after the agent shows the path list and checks for
+secret-bearing content. It does not authorize committing secrets, force
+pushing, rewriting history, deleting data, or another destructive operation
+unless the user names that exact operation. Missing credentials or remotes,
+provider or branch-protection rejection, and Git states that make the requested
+operation impossible remain actual blockers.
+
 ## Validation ownership
 
 The agent owns all technical validation:
@@ -226,6 +264,11 @@ technical verification
 
 The same ordering applies to delegated waves: the integration owner aggregates
 evidence and owns shared review and delivery operations.
+
+The ordering above controls autonomous readiness and lifecycle closeout. It
+does not prevent a confirmed user-directed commit or push checkpoint before
+readiness; such an operation carries explicit bypass warnings and does not
+advance missing gates.
 
 ## Configuration essentials
 

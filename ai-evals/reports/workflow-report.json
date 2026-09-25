@@ -22,6 +22,21 @@
       "detail": "53 matches for .github/skills/*/SKILL.md (min 20)"
     },
     {
+      "name": "shared skill interfaces exist",
+      "passed": true,
+      "detail": "All required strings found in .github/skills/lifecycle-interface.md"
+    },
+    {
+      "name": "skill validator exists",
+      "passed": true,
+      "detail": ".github/skills/aidd-upskill/scripts/validate-skills.py exists"
+    },
+    {
+      "name": "skill authoring eval exists",
+      "passed": true,
+      "detail": "ai-evals/aidd-lifecycle/skill-authoring-contract.sudo exists"
+    },
+    {
       "name": "instruction files exist",
       "passed": true,
       "detail": "5 matches for .github/instructions/*.instructions.md (min 5)"

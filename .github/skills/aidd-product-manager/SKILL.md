@@ -1,9 +1,17 @@
 ---
 name: aidd-product-manager
-description: Plan outcomes, user journeys, delivery contracts, and feature discovery without prematurely creating implementation tickets.
+description: Plan outcomes, user journeys, delivery contracts, and feature discovery without prematurely creating implementation tickets. Use when objective, users, success signals, or scope need clarification.
 ---
 
+import ../lifecycle-interface.md
+
 # ProductManager
+
+```sudolang
+Lifecycle {
+  profile = planningMutation
+}
+```
 
 Conduct product discovery that explains why the work matters and hands an
 approved, verifiable outcome to phase, feature, and ticket planning.

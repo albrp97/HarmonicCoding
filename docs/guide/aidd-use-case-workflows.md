@@ -102,7 +102,11 @@ checks and review.
 
 `/commit`, `/push`, and `/aidd-pr` are separate operations. Do not commit
 unreviewed work, push before a successful local commit, or create a PR from an
-unpublished branch.
+unpublished branch during autonomous delivery. If the user explicitly asks to
+commit or push before readiness, warn once about every bypassed gate, confirm
+when the risk was not already acknowledged, perform the requested operation,
+and record `userDirectiveOverride` evidence without treating the ticket as
+validated or complete.
 
 ## Workflow 5: run automatic development
 
@@ -238,6 +242,13 @@ Stop and report a blocker when:
 
 Do not turn an unavailable check into a pass and do not ask the user to run
 agent-owned technical diagnostics.
+
+For commit and push only, missing workflow evidence, review, validation,
+approval, ticket status, or internal branch convention is a warning rather
+than a blocker when the user explicitly directs the operation and confirms the
+override. Secret exposure, an unrequested destructive operation, missing
+credentials or remote, provider rejection, or an impossible Git state still
+blocks the exact operation.
 
 ## Completion checklist
 

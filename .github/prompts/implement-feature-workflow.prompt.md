@@ -26,7 +26,9 @@ Deliver the feature with the full engineering loop, not just the code:
 6. If functional/end-to-end coverage exists, run it before coding and again before finishing.
 7. If the needed test layer does not exist, use the best available existing checks and explicitly note the gap.
 8. Keep implementation slices small enough to review, validate, and repair cleanly.
-9. Do not push a branch that has avoidable local failures.
+9. Do not autonomously push a branch that has avoidable local failures. If the
+   user explicitly directs the push, warn once, record the bypassed gates, and
+   use the `aidd-push` override contract.
 10. Update documentation when the ticket changes behavior, commands, config, workflows, APIs, setup, or any operator/user-facing expectation.
 11. Do not stop at "PR opened." Stay in the feedback loop until the PR is green, conflict-free, and ready to merge, or until an external blocker is real.
 

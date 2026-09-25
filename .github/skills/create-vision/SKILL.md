@@ -1,9 +1,20 @@
 ---
 name: create-vision
-description: Generate a durable vision.md for a repository by discovering intent, delivery constraints, supported environments, quality gates, evidence expectations, and operational readiness, then validating it with the user.
+description: Generate a durable vision.md for a repository by discovering intent, delivery constraints, supported environments, quality gates, evidence expectations, and operational readiness. Use when project purpose or durable direction is missing or stale.
 ---
 
+import ../lifecycle-interface.md
+
 # create-vision
+
+```sudolang
+Lifecycle {
+  profile = repositoryBootstrap
+  overrides {
+    filesWritten = [authorizedVisionArtifact]
+  }
+}
+```
 
 Generate `vision.md` as a constraint document and source of truth for future
 work. It is not a README or a temporary ticket plan: every section must state a

@@ -31,6 +31,12 @@ Before major work, read these in order:
 - Do not mark work complete at "code written." Completion requires technical
   verification, an automated functionality test, mode-specific validation,
   review, and the configured delivery loop.
+- Treat an explicit user instruction to commit or push as overriding missing
+  workflow evidence, review, validation, approval, or lifecycle readiness
+  after one concise warning and confirmation. Record bypassed gates rather
+  than calling them passed. Secrets, destructive operations without exact
+  authorization, missing credentials/remotes, and provider rejection remain
+  real constraints.
 
 ## Repository context
 

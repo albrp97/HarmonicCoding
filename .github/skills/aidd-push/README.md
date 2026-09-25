@@ -5,6 +5,11 @@ agent-owned technical, automated functionality, and mode-appropriate validation
 evidence to its configured remote branch. It does not stage, commit,
 force-push, create a PR, or merge anything by default.
 
+When the user explicitly requests publication before readiness, the skill
+warns once, confirms the override when needed, records bypassed workflow gates,
+and attempts the requested non-force push. Provider rejection, missing
+credentials or remote, and impossible Git state remain actual failures.
+
 ## Usage
 
 Use `/push` after `/commit` when the local branch is unpublished or ahead of

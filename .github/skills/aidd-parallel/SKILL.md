@@ -1,10 +1,18 @@
 ---
 name: aidd-parallel
-description: Plan and dispatch genuinely independent phase, feature, or ticket work with explicit ownership, dependency waves, conflict checks, and evidence aggregation.
+description: Plan and dispatch genuinely independent phase, feature, or ticket work with explicit ownership, dependency waves, conflict checks, and evidence aggregation. Use when multiple scopes can proceed without shared-write conflicts.
 compatibility: Requires a configured delegation capability and git when branch operations are used.
 ---
 
+import ../lifecycle-interface.md
+
 # Parallel Delegation
+
+```sudolang
+Lifecycle {
+  profile = coordination
+}
+```
 
 Parallel execution is a coordination tool, not a shortcut around lifecycle
 gates. Read `.github/aidd-config.yml`, the active delivery context, and ticket

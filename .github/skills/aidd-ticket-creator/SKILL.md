@@ -1,9 +1,23 @@
 ---
 name: aidd-ticket-creator
-description: Plan and execute delivery through approved phases, features, and focused tickets with configurable gates and evidence.
+description: Plan and execute delivery through approved phases, features, and focused tickets with configurable gates and evidence. Use when work must be decomposed or one approved ticket must be delivered.
 ---
 
+import ../lifecycle-interface.md
+
 # Phase, Feature, and Ticket Creator
+
+```sudolang
+Lifecycle {
+  profile = orchestration
+  overrides {
+    mayCommit = false
+    mayPush = false
+    mayResolve = false
+    mayMerge = false
+  }
+}
+```
 
 Organize meaningful work through the hierarchy **phase -> feature -> ticket**:
 
@@ -25,91 +39,8 @@ planning approvals, execution, validation, and ticket iteration.
 
 ## Shared context
 
-Read `.github/aidd-config.yml`, the repository map, objective, scope,
-capability map, phase index, feature index, backlog, active feature record,
-all phase/feature/ticket records in both their `open` and `closed` directories,
-and the repository's manifests/CI before planning or execution when those
-artifacts exist. Resolve paths through `delivery.artifacts`; repository
-conventions override the portable defaults, but there must be one authoritative
-source for each planning layer.
-
-```sudolang
-PhaseStatus = proposed | planned | active | completed | blocked | cancelled
-FeatureStatus = proposed | planned | active | completed | blocked | cancelled
-TicketStatus = pending | baseline | inProgress | verifying | gated |
-  completed | blocked | cancelled
-
-TicketContract {
-  repository
-  provider
-  phase
-  feature
-  ticket
-  objective
-  acceptanceCriteria[]
-  scope[]
-  nonGoals[]
-  dependencies[]
-  risks[]
-  affectedSurfaces[]
-  baseBranch
-  targetBranch
-  commands
-  qualityGates[]
-  functionalityFlows[]
-  automatedFunctionalityTests[]
-  userValidationPlan
-  protectedBehaviors[]
-  evidencePath
-  definitionOfDone[]
-  approvalMode
-}
-
-PlanningArtifact {
-  id
-  status
-  reviewedAt
-  sourceReferences[]
-  scopeHorizon
-  confidence
-  openQuestions[]
-  parentLinks[]
-  childLinks[]
-  coverage[]
-}
-
-PhaseRecord {
-  artifact: PlanningArtifact
-  outcome
-  sequence
-  entryConditions[]
-  exitConditions[]
-  dependencies[]
-  validationFocus[]
-}
-
-FeatureRecord {
-  artifact: PlanningArtifact
-  phase
-  outcome
-  capabilities[]
-  scope[]
-  nonGoals[]
-  validationIntent[]
-}
-
-RecordStorage {
-  phaseOpenDirectory
-  phaseClosedDirectory
-  featureOpenDirectory
-  featureClosedDirectory
-  ticketOpenDirectory
-  ticketClosedDirectory
-  recordFilename
-  indexPaths[]
-  pathHistory[]
-}
-```
+Load [context](./references/context.md) when resolving planning records,
+ticket contracts, status types, or configured storage.
 
 ## Planning depth
 
@@ -193,107 +124,11 @@ readiness when a prerequisite is missing.
 The recommended ticket must be selected from the active phase first. Later
 phase work is not ready merely because it has fewer dependencies.
 
-## Execution protocol
+## Execution and record references
 
-```sudolang
-executeTicket(ticket) {
-  1. verify the current branch, worktree, intended base, and ticket ownership
-  2. resolve approval mode from configuration
-  3. establish the protected baseline when required and record it with /evidence
-  4. execute only this ticket using /aidd-tdd or the strongest applicable method
-  5. verify configured local quality gates
-  6. run the ticket's executable automated functionality test as the final
-     acceptance-level technical check
-  7. append all results, failures, fixes, blockers, warnings, and artifacts
-  8. in guided mode, produce the exact user-validation handoff and keep the
-     ticket in verifying; in automatic mode, run the agent-owned functionality
-     charter through the exact Rubber Duck `gpt-5.6-luna` high-reasoning
-     `all-validation` profile and record `automaticValidation`
-  9. in guided mode, wait for and append the user's terminal validation result;
-     in automatic mode, continue without a user response
-  10. run /review after the mode-appropriate validation is terminal
-  11. proceed only when the configured gates, automated functionality result,
-     mode-appropriate validation (`userValidation` in guided mode or
-     `automaticValidation` in automatic mode), review, and approval are
-     satisfied
-}
-```
-
-The ticket creator coordinates the lifecycle; it does not invent commands or
-claim that another skill's unrecorded work passed.
-
-## Closure gate
-
-The ticket remains in `verifying` after implementation until the mode-
-appropriate validation is terminal. Guided mode requires the user to receive
-the exact validation steps and return `PASS`, or an approved `NOT APPLICABLE`
-result. Automatic mode requires a passing agent-owned functionality charter recorded as
-`automaticValidation` through the exact Rubber Duck `gpt-5.6-luna`
-high-reasoning `all-validation` profile; it must never be mislabeled as
-`userValidation`. `FAIL` and `BLOCKED` keep the ticket open and require
-remediation or a blocker report. Only then may the completion routine update
-evidence, set a terminal status, move the same record to `closed`, and
-synchronize the backlog and parent record.
-
-## Feature record template
-
-```markdown
-# ${FeatureName} Feature
-
-**Phase**: ${PhaseName}
-**Status**: PLANNED
-**Outcome**: ${briefOutcome}
-**Scope**: ${scope}
-**Non-goals**: ${nonGoals}
-**Evidence**: ${evidencePath}
-**Definition of done**: ${definitionOfDone}
-
-## Overview
-
-WHY: ${singleParagraphExplainingTheUserOrOperationalBenefit}
-
-## ${TicketName}
-
-${briefTicketDescription}
-
-**Requirements**:
-- Given ${situation}, should ${jobToDo}
-
-**Protected behavior**:
-- ${existingFlow}
-
-**Verification**:
-- ${evidenceType}: ${commandOrSteps}
-- **Automated functionality test**:
-  - command/script: ${functionalityCommandOrScript}
-  - entry point: ${supportedSystemBoundary}
-  - assertions: ${observableResultAndPersistedOrExternalEffect}
-
-**User validation before closure**:
-- ${userValidationSteps}
-```
-
-## Completion
-
-```sudolang
-onComplete(ticket, evidence) {
-  1. verify terminal technical, automated functionality, review, and required
-     user-validation evidence
-  2. mark the ticket completed only after the user returns PASS or an approved
-     NOT APPLICABLE decision is recorded
-  3. move the same ticket record from open to closed, preserving its stable ID,
-     content, and path history
-  4. update the backlog index and feature record with the ticket's current path
-     without rewriting history
-  5. when all required tickets are complete or cancelled, mark the feature
-     completed and move its record from open to closed
-  6. update the phase only after its exit conditions are satisfied; then move
-     the phase from open to closed when its configured terminal status is set
-  7. when a closed artifact is reopened, update its status and move it back to
-     open before generating or executing new children
-  8. retain evidence according to delivery.evidence.retention
-}
-```
+Load [execution and templates](./references/execution-and-templates.md) only
+when executing a ticket, evaluating closure, or writing phase, feature, or
+ticket records.
 
 ## Constraints
 
@@ -311,7 +146,9 @@ Constraints {
   Never close a ticket without recorded user-validation evidence or approved
   not-applicable evidence
   Preserve stable IDs and path history when moving records between lifecycle directories
-  Never commit or push before the configured readiness checks
+  Never autonomously commit or push before the configured readiness checks;
+    explicit user delivery directives route to aidd-commit or aidd-push and
+    record bypassed gates
   Keep requirements observable and implementation-agnostic
   If blocked or uncertain, report the blocker instead of inventing a rule
 }

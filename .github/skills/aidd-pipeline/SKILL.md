@@ -1,10 +1,18 @@
 ---
 name: aidd-pipeline
-description: Execute an explicitly identified markdown ticket pipeline through isolated delegation, carrying delivery context, evidence, gates, and stop-on-blocker behavior.
+description: Execute an explicitly identified markdown ticket pipeline through isolated delegation, carrying delivery context, evidence, gates, and stop-on-blocker behavior. Use when a document contains an intentional executable sequence.
 compatibility: Requires a configured subagent delegation capability.
 ---
 
+import ../lifecycle-interface.md
+
 # Ticket Pipeline
+
+```sudolang
+Lifecycle {
+  profile = coordination
+}
+```
 
 Run only a user-authorized list of implementation tickets. A policy document,
 workflow guide, acceptance checklist, or arbitrary first list is not an

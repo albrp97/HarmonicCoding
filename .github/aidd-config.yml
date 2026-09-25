@@ -148,6 +148,20 @@ delivery:
 
   version_control:
     dedicated_branch_required: true
+    user_directive_override:
+      enabled: true
+      require_warning: true
+      require_confirmation_when_gates_missing: true
+      allow_stage_all_when_explicit: true
+      record_bypassed_gates: true
+      cannot_override:
+        - secret-exposure
+        - missing-credentials
+        - missing-remote
+        - provider-rejection
+        - branch-protection-rejection
+        - impossible-git-state
+        - unrequested-destructive-operation
     commit:
       required_before_push: true
       require_review: true

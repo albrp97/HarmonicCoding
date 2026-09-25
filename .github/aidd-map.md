@@ -8,9 +8,9 @@
 >
 > **Authoring model used:** GPT-5.6 Luna with high reasoning.
 >
-> **Mapped modified workflow:** 162 files under `.github`. Harmonic Coding retains
-> additional repository-specific instructions and workflow templates, for 187
-> total `.github` files after the merge. Five lifecycle evals and
+> **Mapped modified workflow:** 194 files under `.github`. Harmonic Coding retains
+> additional repository-specific instructions and workflow templates, for 219
+> total `.github` files after the merge. Six lifecycle evals and
 > twenty-six planning evals are maintained outside this map at
 > `../ai-evals/aidd-lifecycle/` and `../ai-evals/aidd-planning/`.
 >
@@ -29,6 +29,11 @@
 > base approval, version-control, gate, and static-analysis settings; profile
 > availability must be confirmed by the runtime rather than inferred from
 > configuration.
+> Explicit user commit and push directives override incomplete workflow gates
+> after one warning and confirmation; bypassed gates are recorded as
+> `userDirectiveOverride`, never as passed. Secrets, unrequested destructive
+> operations, missing credentials or remotes, provider rejection, and
+> impossible Git states remain actual constraints.
 > The dedicated behavioral check is
 > `../ai-evals/aidd-planning/automatic-validation-profile.sudo`.
 >
@@ -977,6 +982,48 @@ The following illustrative entry shows the level of detail used. It is separate 
 - **Source basis:** `README.md:1-34`.
 - **Status:** Filled
 
+### `skills/aidd-upskill/scripts/validate-skills.py`
+
+- **What it is:** The deterministic whole-library structural validator for
+  skill identity, activation metadata, execution interfaces, shared contracts,
+  size, README coverage, and local links.
+- **When to use or read it:** Run after creating, refactoring, or extracting
+  references from any skill.
+- **How to use it:** Run
+  `python .github/skills/aidd-upskill/scripts/validate-skills.py .github/skills`.
+- **Inputs and outputs:** Input is a skill file or the complete skills
+  directory; output is a list of actionable findings and a non-zero exit code
+  when structural validation fails.
+- **Relationships:** Implements the deterministic checks described by
+  `aidd-upskill/SKILL.md` and `references/process.md`.
+- **Constraints and cautions:** Structural success does not replace semantic
+  review of whether a selected profile matches the skill's actual effects.
+- **Source basis:** `skills/aidd-upskill/scripts/validate-skills.py:1-end`.
+- **Status:** Workflow updated
+
+### Progressive-disclosure reference sets
+
+- **What it is:** Indexed detailed contracts extracted from the largest skills:
+  orchestrator control flow and state, project-bootstrap details, ticket
+  execution/templates, user-testing types and closure, review stages, static
+  analysis policy, TDD verification methods, evidence schema, ECS property
+  details, SudoLang syntax, and general lifecycle routing.
+- **When to use or read it:** Load only the reference named by the active
+  `SKILL.md` section; do not preload all reference sets.
+- **How to use it:** Follow each skill's explicit Markdown link and its local
+  `references/index.md`.
+- **Inputs and outputs:** Inputs are stage-specific details omitted from the
+  activation-critical skill body; outputs are the same behavior with less
+  initial context usage.
+- **Relationships:** Reference directories belong to `aidd-agent-orchestrator`,
+  `aidd-ecs`, `aidd-evidence`, `aidd-please`, `aidd-project-bootstrap`,
+  `aidd-review`, `aidd-static-analysis`, `aidd-sudolang-syntax`, `aidd-tdd`,
+  `aidd-ticket-creator`, and `aidd-user-testing`.
+- **Constraints and cautions:** Extracted content remains normative and must
+  stay linked from its owning skill and indexed locally.
+- **Source basis:** The listed skills' `references/index.md` files.
+- **Status:** Workflow updated
+
 ### `skills/aidd-user-testing/README.md`
 
 - **What it is:** An overview of agent-owned technical verification and functionality-only user handoff generation from a user journey.
@@ -1804,6 +1851,41 @@ The following illustrative entry shows the level of detail used. It is separate 
   readiness without the lifecycle evidence contract. Their next-step hint is
   advisory; the orchestrator owns the authoritative recommendation.
 - **Source basis:** `skills/workflow-interface.md:1-end`.
+- **Status:** Workflow updated
+
+### `skills/lifecycle-interface.md`
+
+- **What it is:** The shared complete lifecycle contract and reusable profiles
+  for analysis, planning, implementation, evidence, verification, review,
+  delivery, provider, cleanup, bootstrap, and orchestration skills.
+- **When to use or read it:** Import it from every lifecycle or mutating skill.
+- **How to use it:** Select one profile through a local `Lifecycle` declaration
+  and override only skill-specific fields or permissions.
+- **Inputs and outputs:** Resolves all required lifecycle fields without
+  duplicating the complete schema in every skill.
+- **Relationships:** Used directly by lifecycle skills and indirectly through
+  `planning-skill-interface.md`.
+- **Constraints and cautions:** Profiles define permission boundaries, not
+  automatic authorization; local behavior must not exceed the resolved
+  profile.
+- **Source basis:** `skills/lifecycle-interface.md:1-end`.
+- **Status:** Workflow updated
+
+### `skills/planning-skill-interface.md`
+
+- **What it is:** Shared planning ownership, mutation, traceability, and
+  lifecycle behavior for objective-through-ticket planning skills.
+- **When to use or read it:** Import it when a skill owns or inspects one
+  planning layer.
+- **How to use it:** Declare the owned layer, parent and child layers,
+  writable artifacts, mode, and lifecycle profile.
+- **Inputs and outputs:** Resolves common planning behavior while leaving
+  layer-specific inputs, outputs, process, and constraints local.
+- **Relationships:** Imports `lifecycle-interface.md` and
+  `planning-artifact-lifecycle.md`.
+- **Constraints and cautions:** Read-only planning review uses
+  `readOnlyAnalysis`; mutation requires `planningMutation`.
+- **Source basis:** `skills/planning-skill-interface.md:1-end`.
 - **Status:** Workflow updated
 
 ### `skills/development-mode.md`

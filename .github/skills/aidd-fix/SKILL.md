@@ -1,10 +1,18 @@
 ---
 name: aidd-fix
-description: Diagnose and fix a bug or review finding with scoped regression evidence, repository-specific gates, and configurable delivery operations.
+description: Diagnose and fix a bug or review finding with scoped regression evidence, repository-specific gates, and configurable delivery operations. Use when behavior is broken or review identified an actionable defect.
 compatibility: Requires git and the repository's discovered test or verification tooling.
 ---
 
+import ../lifecycle-interface.md
+
 # aidd-fix
+
+```sudolang
+Lifecycle {
+  profile = implementationMutation
+}
+```
 
 Diagnose one bug or review finding, prove the protected behavior baseline,
 implement the smallest scoped fix, and leave a reproducible evidence trail.
@@ -96,6 +104,11 @@ successful commit is unpublished or ahead of its configured upstream. Use
 requires a PR, or to recheck the existing PR after a new push. Never embed a
 provider, reviewer, or credential assumption in this workflow.
 
+These are autonomous delivery conditions. If the user explicitly directs a
+commit or push earlier, route to `aidd-commit` or `aidd-push`, warn once, and
+record bypassed gates instead of refusing the operation or treating readiness
+as passed.
+
 Keep the ticket in its configured open pre-delivery status until the commit,
 push, PR, merge, or local-delivery policy is satisfied. The lifecycle owner,
 not the fix skill, performs the final open-to-closed record move.
@@ -131,7 +144,8 @@ Constraints {
   Never close or gate a fix ticket without terminal automated functionality
     evidence when the functionality gate is enabled
   Never run a repository command that was not discovered or configured
-  Never commit, push, resolve, or merge outside configured policy
+  Never autonomously commit, push, resolve, or merge outside configured policy;
+    explicit user commit and push directives use the delivery override policy
   Never push as an implicit side effect of commit or PR preparation
   Never create a PR for an unpublished branch
   Never expand scope to unrelated findings

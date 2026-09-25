@@ -128,6 +128,13 @@ requires a successful local commit and an unpublished or ahead branch; PR
 requires a published branch and applicable pull-request policy. A repository
 may omit push or PR when its configured local-delivery policy permits it.
 
+An explicit user instruction to commit or push may override incomplete
+workflow readiness after one warning and confirmation. The operation records
+the missing gates as `userDirectiveOverride` rather than passing them, and it
+does not close the ticket. Secret exposure, unrequested destructive actions,
+missing credentials or remotes, provider rejection, and impossible Git state
+remain real blockers.
+
 Automated functionality tests are separate from unit tests: they exercise a
 real supported entry point such as an API, CLI, browser flow, worker, or
 integration and assert the observable result plus relevant state or external
@@ -144,6 +151,25 @@ Semgrep, dependency-cruiser, jscpd, language-native complexity tools, and
 `aidd-churn`. Review does not auto-fix these tools; it routes each actionable
 introduced finding through the approved `aidd-fix` loop and reruns the suite
 until findings are resolved or explicitly classified.
+
+## Skill authoring contracts
+
+Skills use three shared interfaces:
+
+- `skills/lifecycle-interface.md` for mutating, orchestration, evidence,
+  delivery, provider, verification, and analysis profiles;
+- `skills/planning-skill-interface.md` for planning-layer ownership and
+  artifact behavior;
+- `skills/workflow-interface.md` for domain guidance that cannot own delivery
+  side effects.
+
+Detailed schemas and control flow belong in a skill's `references/` directory
+so activation loads only the operational core. Validate the complete library
+with:
+
+```bash
+python .github/skills/aidd-upskill/scripts/validate-skills.py .github/skills
+```
 
 ## Durable artifacts
 

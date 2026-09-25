@@ -17,3 +17,12 @@ artifacts. In automatic mode, verified closeout routes directly to the next
 ready phase after Rubber Duck `gpt-5.6-luna` high-reasoning
 `all-validation` validation; guided mode preserves the configured handoff and
 approval gates.
+
+## Commands
+
+```sudolang
+Commands {
+  /phase-feedback [phase-id]
+  - record and classify feedback for one phase
+}
+```
