@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="510" viewBox="0 0 1140 510" role="img" aria-labelledby="title desc">
+  <title id="title">Pareto frontier: estimated cost versus normalized efficacy</title>
+  <desc id="desc">The step line is the highest observed efficacy index affordable at each total budget in US dollars. With all four benchmarks Pi and EVA Filtered are on the frontier. Excluding short SWE, all four strategies are on the frontier. Source: benchmarks/eva/results.md, section 5.</desc>
+  <style>
+    text {font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill:#f2effe; font-variant-numeric:tabular-nums}
+    .heading {font-size:24px;font-weight:650}
+    .sub {font-size:17px;fill:#bcb6d2}
+    .axis {font-size:16px;fill:#c4bfd9}
+    .name {font-size:19px;font-weight:650}
+    .value {font-size:17px;fill:#ebe7f8}
+    .grid {stroke:#35324a;stroke-width:1;fill:none}
+    .frontier {stroke:#c4a7ff;stroke-width:2.5;stroke-linejoin:round;fill:none}
+    .leader {stroke-width:1.6;fill:none}
+    .point {stroke:#10101c;stroke-width:2}
+  </style>
+  <rect width="1140" height="510" rx="18" fill="#10101c"/>
+  <path d="M570 24V486" stroke="#38364e"/>
+  <g transform="translate(0 0)">
+    <text x="30" y="43" class="heading" text-anchor="start">All four benchmarks</text>
+    <text x="30" y="72" class="sub" text-anchor="start">139 cases  ·  Frontier: A, D</text>
+    <text x="30" y="111" class="axis" text-anchor="start">Efficacy index ↑</text>
+    <path class="grid" d="M70 422H534"/>
+    <text x="56" y="428" class="axis" text-anchor="end">40</text>
+    <path class="grid" d="M70 374H534"/>
+    <text x="56" y="380" class="axis" text-anchor="end">50</text>
+    <path class="grid" d="M70 326H534"/>
+    <text x="56" y="332" class="axis" text-anchor="end">60</text>
+    <path class="grid" d="M70 278H534"/>
+    <text x="56" y="284" class="axis" text-anchor="end">70</text>
+    <path class="grid" d="M70 230H534"/>
+    <text x="56" y="236" class="axis" text-anchor="end">80</text>
+    <path class="grid" d="M70 182H534"/>
+    <text x="56" y="188" class="axis" text-anchor="end">90</text>
+    <path class="grid" d="M70 134H534"/>
+    <text x="56" y="140" class="axis" text-anchor="end">100</text>
+    <path class="grid" d="M70 134V422"/>
+    <text x="70" y="448" class="axis" text-anchor="middle">$0</text>
+    <path class="grid" d="M186 134V422"/>
+    <text x="186" y="448" class="axis" text-anchor="middle">$2</text>
+    <path class="grid" d="M302 134V422"/>
+    <text x="302" y="448" class="axis" text-anchor="middle">$4</text>
+    <path class="grid" d="M418 134V422"/>
+    <text x="418" y="448" class="axis" text-anchor="middle">$6</text>
+    <path class="grid" d="M534 134V422"/>
+    <text x="534" y="448" class="axis" text-anchor="middle">$8</text>
+    <text x="302" y="484" class="sub" text-anchor="middle">Estimated cost of scored calls (USD)</text>
+    <path class="frontier" d="M189.219 353.696H300.834V152.336H534"/>
+    <path class="leader" stroke="#92ccff" d="M189.219 353.696L169 333"/>
+    <text x="93" y="296" class="name" text-anchor="start" style="fill:#92ccff">A · Default Pi</text>
+    <text x="93" y="320" class="value" text-anchor="start">$2.0555 / 54.23</text>
+    <path class="leader" stroke="#ffc679" d="M300.834 152.336L258 196"/>
+    <text x="93" y="204" class="name" text-anchor="start" style="fill:#ffc679">D · EVA Filtered</text>
+    <text x="93" y="228" class="value" text-anchor="start">$3.9799 / 96.18</text>
+    <path class="leader" stroke="#b7ed87" d="M309.807 173.264L354 242"/>
+    <text x="334" y="265" class="name" text-anchor="start" style="fill:#b7ed87">C · EVA</text>
+    <text x="334" y="289" class="value" text-anchor="start">$4.1346 / 91.82</text>
+    <path class="leader" stroke="#d3b4ff" d="M513.317 167.504L501 181"/>
+    <text x="523" y="201" class="name" text-anchor="end" style="fill:#d3b4ff">B · Original OM</text>
+    <text x="523" y="225" class="value" text-anchor="end">$7.6434 / 93.02</text>
+    <circle class="point" cx="189.219" cy="353.696" r="6.5" fill="#92ccff"><title>A: $2.0555, index 54.23</title></circle>
+    <circle class="point" cx="513.317" cy="167.504" r="6.5" fill="#d3b4ff"><title>B: $7.6434, index 93.02</title></circle>
+    <circle class="point" cx="309.807" cy="173.264" r="6.5" fill="#b7ed87"><title>C: $4.1346, index 91.82</title></circle>
+    <circle class="point" cx="300.834" cy="152.336" r="6.5" fill="#ffc679"><title>D: $3.9799, index 96.18</title></circle>
+  </g>
+  <g transform="translate(570 0)">
+    <text x="30" y="43" class="heading" text-anchor="start">Memory-sensitive benchmarks</text>
+    <text x="30" y="72" class="sub" text-anchor="start">134 cases  ·  Short SWE excluded  ·  Frontier: A, D, C, B</text>
+    <text x="30" y="111" class="axis" text-anchor="start">Efficacy index ↑</text>
+    <path class="grid" d="M70 422H534"/>
+    <text x="56" y="428" class="axis" text-anchor="end">40</text>
+    <path class="grid" d="M70 374H534"/>
+    <text x="56" y="380" class="axis" text-anchor="end">50</text>
+    <path class="grid" d="M70 326H534"/>
+    <text x="56" y="332" class="axis" text-anchor="end">60</text>
+    <path class="grid" d="M70 278H534"/>
+    <text x="56" y="284" class="axis" text-anchor="end">70</text>
+    <path class="grid" d="M70 230H534"/>
+    <text x="56" y="236" class="axis" text-anchor="end">80</text>
+    <path class="grid" d="M70 182H534"/>
+    <text x="56" y="188" class="axis" text-anchor="end">90</text>
+    <path class="grid" d="M70 134H534"/>
+    <text x="56" y="140" class="axis" text-anchor="end">100</text>
+    <path class="grid" d="M70 134V422"/>
+    <text x="70" y="448" class="axis" text-anchor="middle">$0</text>
+    <path class="grid" d="M186 134V422"/>
+    <text x="186" y="448" class="axis" text-anchor="middle">$2</text>
+    <path class="grid" d="M302 134V422"/>
+    <text x="302" y="448" class="axis" text-anchor="middle">$4</text>
+    <path class="grid" d="M418 134V422"/>
+    <text x="418" y="448" class="axis" text-anchor="middle">$6</text>
+    <path class="grid" d="M534 134V422"/>
+    <text x="534" y="448" class="axis" text-anchor="middle">$8</text>
+    <text x="302" y="484" class="sub" text-anchor="middle">Estimated cost of scored calls (USD)</text>
+    <path class="frontier" d="M183.013 386.960H295.550V158.480H304.564V146.384H505.041V138.656H534"/>
+    <path class="leader" stroke="#92ccff" d="M183.013 386.960L169 333"/>
+    <text x="93" y="296" class="name" text-anchor="start" style="fill:#92ccff">A · Default Pi</text>
+    <text x="93" y="320" class="value" text-anchor="start">$1.9485 / 47.30</text>
+    <path class="leader" stroke="#ffc679" d="M295.550 158.480L258 196"/>
+    <text x="93" y="204" class="name" text-anchor="start" style="fill:#ffc679">D · EVA Filtered</text>
+    <text x="93" y="228" class="value" text-anchor="start">$3.8888 / 94.90</text>
+    <path class="leader" stroke="#b7ed87" d="M304.564 146.384L354 242"/>
+    <text x="334" y="265" class="name" text-anchor="start" style="fill:#b7ed87">C · EVA</text>
+    <text x="334" y="289" class="value" text-anchor="start">$4.0442 / 97.42</text>
+    <path class="leader" stroke="#d3b4ff" d="M505.041 138.656L501 181"/>
+    <text x="523" y="201" class="name" text-anchor="end" style="fill:#d3b4ff">B · Original OM</text>
+    <text x="523" y="225" class="value" text-anchor="end">$7.5007 / 99.03</text>
+    <circle class="point" cx="183.013" cy="386.960" r="6.5" fill="#92ccff"><title>A: $1.9485, index 47.30</title></circle>
+    <circle class="point" cx="505.041" cy="138.656" r="6.5" fill="#d3b4ff"><title>B: $7.5007, index 99.03</title></circle>
+    <circle class="point" cx="304.564" cy="146.384" r="6.5" fill="#b7ed87"><title>C: $4.0442, index 97.42</title></circle>
+    <circle class="point" cx="295.550" cy="158.480" r="6.5" fill="#ffc679"><title>D: $3.8888, index 94.90</title></circle>
+  </g>
+</svg>

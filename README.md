@@ -8,7 +8,7 @@ The developer sets the scope, chooses the main model, controls delegation and de
 
 **EVA for Pi** is the runtime. Its custom context manager, **EVA memory**, is based on [Observational Memory](https://mastra.ai/docs/memory/observational-memory). It preserves decisions and their sources across context compaction within a conversation branch.
 
-[Install](#install-eva-for-pi) · [EVA memory](#eva-memory) · [Skills](#skills-and-workflows) · [Subagents](#subagents) · [Tools](#tools) · [Workspace](#workspace) · [Benchmarks](#benchmarks) · [Documentation](#documentation)
+[Install](#install-eva-for-pi) · [EVA memory](#eva-memory) · [Context modes](#context-modes) · [Dashboard](#context-dashboard) · [Skills](#skills-and-workflows) · [Subagents](#subagents) · [Tools](#tools) · [Workspace](#workspace) · [Benchmarks](#benchmarks) · [Pareto chart](#pareto-frontier) · [Documentation](#documentation)
 
 ## Components
 
@@ -63,14 +63,33 @@ EVA manages the active context window while retaining the original session histo
 
 ### Context modes
 
-| Command | Context policy |
-|---|---|
-| `/context auto` | Default. Use a [trusted project preference](docs/guide/pi.md#project-defaults-and-skills) or infer the mode locally without a model call. Short follow-ups retain the previous mode. |
-| `/context coding` | Track requirements, implementation decisions, attempted fixes and verification results. |
-| `/context research` | Track sources, dates, units, conflicting evidence and unresolved questions. |
-| `/context standard` | Use traditional compaction without observation or reflection. Suitable for writing, translation and general conversation. |
+Run **`/context`** in Pi to open the mode picker. Its title shows the selection and the effective mode, for example `auto → coding`. **Auto** is the default selector. **Standard**, **Coding** and **Research** are the three operating modes. You can also set one directly:
 
-Mode changes apply to the current conversation after any active request finishes. Switching modes does not change delegation permissions or delete history.
+| Command | When to use it | What changes |
+|---|---|---|
+| `/context auto` | Work that changes between tasks | Use the trusted project default if set. Otherwise infer the mode locally from the request, without a model call. Short follow-ups retain the previous mode. |
+| `/context standard` | Writing, translation or general conversation | Use traditional compaction. The Observer and Reflector stop, and `eva_recall` is unavailable. History is preserved. |
+| `/context coding` | Implementation, debugging, tests and review | Track requirements, affected files, decisions and their rationale, failed attempts, verification and pending work. Load coding guidance and select testing, review or project documentation guidance as needed. |
+| `/context research` | Comparing sources or investigating a question | Distinguish evidence from inference. Preserve sources, dates, units, conflicting findings and open questions. Keep more recent text and notes. Authorized workers run in the background by default. |
+
+A direct choice overrides the project default for this conversation and survives resume. If a request is running, Pi queues the change until it finishes. Switching modes neither changes the chat model nor grants delegation permission. Coding and Research can catch up on eligible messages retained from Standard once observation starts.
+
+**Project default:** merge `"evaContext": { "mode": "coding" }` into a trusted project’s `.pi/settings.json`, then `/reload`. Valid values are `standard`, `coding` and `research`. `/context auto` clears the conversation override. In Auto, `/review` selects Coding for the read-only review. [Project settings and skill selection](docs/guide/pi.md#project-defaults-and-skills)
+
+### Context dashboard
+
+| Command | What it shows |
+|---|---|
+| `/context status` | Effective mode and why it was chosen, queued changes, delegation setting, context usage, memory activity, compaction target and backup state. |
+| `/context status details` | The same snapshot plus pending batch size, retention and reflection budgets, the last memory event, and skills and tools selected for the last request. |
+
+Both commands read local state without calling a model. Run either again to refresh.
+
+- **Context** measures tokens in the active window. **Coverage** counts eligible entries observed, not tokens. A gap in older entries can prevent a checkpoint even with high coverage.
+- **Next batch** estimates how much text is waiting for observation. **Checkpoint** shows the estimated size of a ready checkpoint against its budget. **Compaction** tells you whether a traditional backup is idle, preparing or prepared. Preparing a backup does not shorten the conversation.
+- **Saved notes** or **Active notes** estimates note size. The reduction compares characters with the source, not tokens saved in the active window. **Observer I/O** and **Reflect I/O** report separate model usage. A rejected reflection leaves the existing notes intact.
+
+Footer indicators: `↻` observing · `◇` reflecting · `≡` assembling a checkpoint · `…` traditional summary · `!` warning · `~` estimate. [Dashboard field reference](docs/guide/pi.md#reading-context-status)
 
 ### Architecture
 
@@ -93,18 +112,19 @@ flowchart LR
 3. **Compaction:** At a safe boundary, EVA assembles a checkpoint locally from validated notes, any prior summary and recent messages kept verbatim. Incomplete coverage or an oversized checkpoint triggers traditional summarization instead.
 4. **Recall:** `eva_recall` retrieves up to five eligible original excerpts by entry ID or literal text in Coding and Research. Lookup requires no model call.
 
-Default targets for a **272K-token** context window:
+### Compaction by mode
 
-| Mode | Start observing | Batch | Compaction target | Recent messages | Note budget |
+Default token targets for a **272K** Codex window with Pi’s default compaction settings. Coding and Research start observing at **60K** in **20K** batches. The Reflector starts at 80% of the note budget and targets 50%.
+
+| Mode | Prepare backup from | Compact from | Recent text target | Note budget | Reflect trigger → target |
 |---|---:|---:|---:|---:|---:|
-| Coding | 60K | 20K | 200K | 40K | 20K |
-| Research | 60K | 20K | 210K | 50K | 25K |
+| Standard | ~217K | ~256K | Pi default | — | — |
+| Coding | 180K | 200K | 40K | 20K | 16K → 10K |
+| Research | 190K | 210K | 50K | 25K | 20K → 12.5K |
 
-EVA can prepare a backup summary in the background. A valid checkpoint takes priority. Custom `/compact` instructions, overflow or a missing safe summary can still pause the session.
+In Coding and Research, EVA prepares a traditional backup only if a checkpoint is at risk. Automatic compaction waits for a safe boundary. Use **`/compact`** to compact now: a valid checkpoint takes priority, then a safe prepared summary. **`/compact <instructions>`** requests a fresh traditional summary. Custom instructions, overflow or a missing safe summary can pause the session.
 
-`/context status` reports context usage, observation coverage, checkpoint readiness, Observer and Reflector activity, and backup status. `/context status details` adds budgets, the last event and selected skills and tools. Both commands run locally.
-
-[Memory design](docs/eva-pi-memory.md) · [Compaction thresholds and fallback](docs/guide/pi.md#background-compaction) · [Status fields](docs/guide/pi.md#reading-context-status)
+[Memory design](docs/eva-pi-memory.md) · [Thresholds and fallback](docs/guide/pi.md#background-compaction) · [Model routing](#model-routing)
 
 ## Skills and workflows
 
@@ -217,32 +237,58 @@ The body omits question and answer text. The title uses the session name or an e
 
 ## Benchmarks
 
-Three memory strategies, **139 matched cases per strategy**, GPT-6 Luna Medium for all roles, 272K context window. Default Pi uses traditional compaction. [Original OM](https://github.com/amosblomqvist/pi-observational-memory/tree/78a1efcfdd46332253fb289724f05b26dfc7769e) is the pinned upstream Observational Memory implementation. EVA uses unfiltered observations.
+Four memory strategies ran on the **same 139 scored cases per strategy**, using GPT-6 Luna Medium for all roles and a 272K context window. These are adapted experiments, not official leaderboard scores. The strategies are benchmark configurations, not `/context` modes.
 
-| Workload and metric | Default Pi | Original OM | EVA |
-|---|---:|---:|---:|
-| LongMemEval-S · answer F1 after forced compaction, 125 histories | 10.31% | **50.67%** | 46.75% |
-| SWE-bench Verified · accepted source-only patches, 5 issues | 3/5 | 3/5 | 3/5 |
-| LongSWE-Bench · accepted repairs after long repository reads, 5 issues | 4/5 | 4/5 | 4/5 |
-| Compact-Bench E2 · mean literal retention in summary and recent messages, 4 histories | 10.19% | 45.90% | **47.27%** |
-| Total tokens | **19.85M** | 68.56M | 33.03M |
-| Model requests | **499** | 5,028 | 912 |
-| Estimated cost of scored calls | **$2.06** | $7.64 | $4.13 |
+- **A · Default Pi:** traditional compaction in Pi 1.12.0.
+- **B · Original OM:** the [pinned upstream Observational Memory implementation](https://github.com/amosblomqvist/pi-observational-memory/tree/78a1efcfdd46332253fb289724f05b26dfc7769e), including its worker tool loops.
+- **C · EVA:** the installed default for observational memory. The Observer receives unfiltered tool results. EVA assembles checkpoints locally and falls back to traditional summaries when needed.
+- **D · EVA Filtered:** experimental. Filters tool results only in the Observer’s input, leaving original evidence unchanged. It is not an installed mode.
 
-Compared with Original OM, EVA used **51.8% fewer tokens**, **81.9% fewer requests** and cost **45.9% less**. Original OM scored higher on conversational recall and summary-only retention. Default Pi had the lowest total cost and matched both strategies on coding acceptance.
+### Benchmarks tested
+
+| Benchmark | Cases per strategy | What the test measures |
+|---|---:|---|
+| [LongMemEval-S](benchmarks/eva/results.md#1-longmemeval-s--conversational-continuity) | 125 histories | Conversational recall after one forced compaction. Answer F1 measures text overlap with a held-out answer. |
+| [SWE-bench Verified](benchmarks/eva/results.md#2-swe-bench-verified--autonomous-coding-without-forced-pressure) | 5 issues | Autonomous repairs in isolated Docker environments. The primary score grades source changes without candidate tests. No strategy compacted. |
+| [LongSWE-Bench](benchmarks/eva/results.md#3-longswe-bench--coding-after-long-repository-context) | 5 issues | Hidden-test acceptance after reading 418K–483K tokens of repository context per issue. Agents could reread files. |
+| [Compact-Bench E2](benchmarks/eva/results.md#4-compact-bench-e2--literal-retention-of-coding-details) | 4 histories | Mean share of visible details retained verbatim in the summary **and** recent messages. Each history has equal weight. |
+
+| Result | A · Pi | B · Original OM | C · EVA | D · Filtered |
+|---|---:|---:|---:|---:|
+| LongMemEval-S · answer F1 | 10.31% | **50.67%** | 46.75% | 44.18% |
+| SWE-bench Verified · source-only acceptance | 3/5 | 3/5 | 3/5 | **4/5** |
+| LongSWE-Bench · strict acceptance | **4/5** | **4/5** | **4/5** | **4/5** |
+| Compact-Bench E2 · mean visible retention | 10.19% | 45.90% | **47.27%** | 46.11% |
+| Compact-Bench E2 · summary only | 1.37% | **15.59%** | 8.78% | 12.01% |
+| Total tokens | **19.85M** | 68.56M | 33.03M | 31.71M |
+| Model requests | **499** | 5,028 | 912 | 905 |
+| Estimated cost of scored calls | **$2.0555** | $7.6434 | $4.1346 | $3.9799 |
+
+Across all four benchmarks, EVA used **51.8% fewer tokens** and **81.9% fewer requests** than Original OM, at **45.9% lower estimated cost**. Original OM scored higher on conversational recall and summary-only retention. Default Pi was cheapest and matched all three alternatives on long coding tasks.
+
+### Pareto frontier
+
+![Cost versus efficacy. Across 139 cases, Pi and EVA Filtered form the frontier. Excluding the five short coding tasks, all four strategies are on the frontier.](benchmarks/eva/pareto.svg)
+
+**Read the chart:** lower cost is left, higher efficacy is up. The steps show the best observed index within each budget. For each benchmark, the best primary result scores 100 and other results are proportional to it. The index averages those scores equally, while cost sums the scored calls. The index is not an accuracy percentage. The [full analysis](benchmarks/eva/results.md#5-global-efficacy-efficiency-and-cost) also checks tokens and requests; the same strategies remain on each frontier.
+
+- **All 139 cases:** Pi and EVA Filtered form the frontier. Filtered’s lead depends on one additional short coding solve. Its filter never ran on those tasks, so the difference cannot be attributed to filtering.
+- **134 memory-sensitive cases:** removing short SWE from both cost and efficacy puts all four strategies on the frontier. Moving from Filtered to EVA adds **$0.1554** for **2.52 index points**. Moving from EVA to Original OM adds **$3.4565** for **1.61 points**.
+
+**Why EVA remains the default:** it came close to Original OM on the memory-sensitive index at a lower cost. Filtered saved more, but on the longest Compact-Bench history it retained **291,242 tokens** against a **272K** window. That history was excluded for every strategy after this overflow and a Default Pi retry.
 
 <details>
-<summary>Methodology and limitations</summary>
+<summary>Test coverage, exclusions and limitations</summary>
 
-- Adapted experiments, not official leaderboard scores or measurements of interactive latency. The two small coding samples share one issue. The short sample never triggered compaction.
-- LongMemEval-S uses simulated, human-edited histories. F1 measures textual overlap. Compact-Bench measures literal retention, not task completion.
-- The longest Compact-Bench history was excluded for every strategy after a Pi retry and an oversized result from an experimental fourth strategy. The full report includes that strategy and the failure analysis.
-- EVA used 106 checkpoints and 19 traditional fallbacks on LongMemEval-S. No live Reflector calls occurred. These runs do not measure the effect of reflection or production model routing.
-- Costs are API estimates for matched, scored calls. They exclude interrupted work and are not invoices.
+- LongMemEval-S used 125 of 500 simulated, human-edited histories. EVA used 106 checkpoints and 19 traditional fallbacks. There were no tool results for the filter to change.
+- The two five-issue coding samples share one issue. On LongSWE-Bench, filtering cut Observer input by 72.1%, but higher main-agent spend limited the net saving to 6.5%.
+- Compact-Bench measures literal retention, not task completion. EVA’s longer verbatim tail accounts for much of its advantage over summary-only results.
+- QASPER was tested only with Default Pi and EVA and is excluded from both four-strategy comparisons.
+- No live Reflector calls occurred. These runs do not measure reflection quality, production model routing or interactive latency. Costs are API estimates for matched scored calls, not invoices.
 
 </details>
 
-[Full results](benchmarks/eva/results.md) · [Methods and replay harness](benchmarks/eva/README.md)
+[Full results and failure analysis](benchmarks/eva/results.md) · [Pinned datasets](benchmarks/eva/results.md#source-records) · [Methods and replay harness](benchmarks/eva/README.md)
 
 ## Documentation
 
