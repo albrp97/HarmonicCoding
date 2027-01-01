@@ -19,7 +19,6 @@ The developer sets the scope, chooses the main model, controls delegation and de
 | [Subagents](pi/agent/extensions/eva-shared/workers.ts) | Five specialist roles with separate model settings, explicit permissions and task dependencies. |
 | [Tools](pi/agent/extensions/) | Diff review, web research, browser and desktop control, task tracking and interactive decisions. |
 | [Workspace](pi/workspace/) | Independent Pi sessions in one terminal, live progress and native notifications. |
-| [Repository workflow bundle](#repository-workflow-bundle) | Optional planning, validation and delivery workflows for repositories. Installed separately from EVA. |
 
 ## Install EVA for Pi
 
@@ -260,12 +259,6 @@ node --test benchmarks/eva/test.mjs
 ```
 
 Tests use disposable data and fake inference. Set `PI_NODE_MODULES` if Pi’s `node_modules` directory differs from `~/.pi/agent/install/releases/1.12.0/node_modules`. The optional upstream integration requires a pinned checkout. Installation and startup never run paid evaluations.
-
-### Repository workflow bundle
-
-The optional bundle provides repository-level planning, implementation, review and delivery workflows. Its guided and automatic modes, ticket lifecycle and `all-validation` profile are independent of EVA’s conversation modes. The Pi installer does not add the bundle to projects.
-
-[New Project Guide](./docs/guide/new-project-guide.md) · [Quick reference](.github/workflow-guide.md) · [Operating model](./docs/guide/aidd-operating-model.md) · [Use-case workflows](./docs/guide/aidd-use-case-workflows.md) · [Full catalog](docs/guide/workflow-bundle.md)
 
 ## Credits
 

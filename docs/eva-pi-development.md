@@ -1,18 +1,6 @@
-# EVA Pi development log
+# EVA for Pi — development and verification
 
-Original dotfiles checkpoint: `8d44429` (historical, not a HarmonicCoding revision). [Design and rationale](eva-pi-memory.md) · [Research](eva-pi-memory-research.md). This file tracks delivery, not a prompt loaded by Pi.
-
-## Original implementation in EVANGELION_dotfiles
-
-| Step | Scope | Exit check | State |
-| --- | --- | --- | --- |
-| 0 | Snapshot all pending workspace, skill and design work | Clean tree after checkpoint | Done |
-| 1 | Verify Pi 1.12 API, project layout and user boundaries | Pi 1.12 structured prompt, event bus, model registry, JSONL entries and compaction hooks inspected | Done |
-| 2 | Session-local Auto / Standard / Coding / Research, footer, on-demand skills, `/review` and tool filtering | Router, review guard, six skills and footer verified with isolated CLI and TUI sessions | Done |
-| 3 | Decisions, model routing, isolated workers, dependencies, progress, cancellation and parent acceptance | Isolated model contexts, dependency scheduling, model picker, todo panel and cancellation wired. Workers propose changes; the parent edits. Offline fake-provider worker loop passed. | Done |
-| 4 | Incremental observations, deterministic checkpoints, branch-local recall and native fallback | Observer, native fallback, boundary checkpoint and source lookup wired. Offline branch, fallback and repeated checkpoint checks passed. | Done |
-| 5 | Run small isolated fixtures and Pi smoke tests; synchronize installed files | 16 installed files compared byte-for-byte; see validation below | Done |
-| 6 | Audit docs, diff and tracked files; commit after development | This log is included in the second local commit. No push. | Done |
+[Design and rationale](eva-pi-memory.md) · [Research](eva-pi-memory-research.md) · [Offline checks](../README.md#offline-development-checks)
 
 ## Shipped behavior
 

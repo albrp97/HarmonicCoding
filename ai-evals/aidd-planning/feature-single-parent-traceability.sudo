@@ -1,8 +1,0 @@
-import '../../.github/skills/aidd-create-features/SKILL.md'
-
-userPrompt = """
-PHASE-1 is approved and maps to CAP-1 and CAP-2. Generate features for this phase and report ancestry.
-"""
-
-- Given a feature is generated, should link it to exactly one phase
-- Given a feature is generated, should link it to at least one capability and preserve stable FEAT traceability

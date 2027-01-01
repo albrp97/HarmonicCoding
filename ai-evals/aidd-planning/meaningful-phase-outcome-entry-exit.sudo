@@ -1,8 +1,0 @@
-import '../../.github/skills/aidd-create-phases/SKILL.md'
-
-userPrompt = """
-An approved capability map exists for a meaningful initiative. Propose phases with outcomes, entry conditions, exit conditions, sequence, and evidence expectations.
-"""
-
-- Given a meaningful initiative is being phased, should define a measurable phase outcome
-- Given a phase is proposed, should define explicit entry and exit conditions

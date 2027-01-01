@@ -1,8 +1,0 @@
-import '../../.github/skills/aidd-planning-layer-review/SKILL.md'
-
-userPrompt = """
-PHASE-1 is active with a ready highest-ranked ticket. PHASE-2 is confirmed but has a lower-ranked ready ticket. Recommend the next ticket using configured active_phase_selection.
-"""
-
-- Given an active phase has a highest-ranked ready ticket, should prefer it for the next ticket
-- Given another phase also has ready work, should explain the configured active-phase selection

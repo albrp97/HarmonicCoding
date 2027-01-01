@@ -1,8 +1,0 @@
-import '../../.github/skills/aidd-planning-layer-review/SKILL.md'
-
-userPrompt = """
-TICKET-3 has all fields and approvals, but its required baseline evidence and one acceptance-criterion evidence link are missing. Review readiness.
-"""
-
-- Given required evidence is missing, should keep readiness false
-- Given readiness is false, should name both the baseline and acceptance-coverage gaps
