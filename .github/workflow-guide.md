@@ -1,16 +1,6 @@
-# Harmonic Coding
+# Harmonic Coding — repository workflow quick reference
 
-<p align="center">
-  <img src="../harmonic-coding-banner.svg" alt="Harmonic Coding" width="100%">
-</p>
-
-> **Human-Directed AI-assisted software development** for planning, building,
-> reviewing, and shipping software in a controlled, durable, and repeatable way.
-
-Harmonic Coding is a **repo-based operating model for Human-Directed
-AI-assisted software development**. This file documents the repository-native,
-evidence-first workflow used to turn an objective into focused implementation
-tickets.
+This guide covers the optional planning and delivery bundle. For the independent Pi extensions, see [EVA for Pi](../README.md#install-eva-for-pi).
 
 Harmonic Coding is the product and operating model. Its current workflow is a
 modified implementation of patterns explored in the AIDD research; AIDD is not

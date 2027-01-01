@@ -110,7 +110,7 @@ The following illustrative entry shows the level of detail used. It is separate 
 - **Inputs and outputs:** Input is repository context and a user request; output
   is scoped agent behavior, durable planning guidance, and evidence-backed
   delivery decisions.
-- **Relationships:** Points to `aidd-config.yml`, `.github/README.md`, the
+- **Relationships:** Points to `aidd-config.yml`, `.github/workflow-guide.md`, the
   planning skills/prompts, repository manifests, CI, and existing project
   documentation.
 - **Constraints and cautions:** Do not assume paths, commands, providers, or
@@ -123,7 +123,7 @@ The following illustrative entry shows the level of detail used. It is separate 
 - **Source basis:** `copilot-instructions.md:1-end`.
 - **Status:** Workflow updated
 
-### `README.md`
+### `workflow-guide.md`
 
 - **What it is:** A concise guide to the AIDD planning hierarchy, project
   context bootstrap, normal new-project flow, durable artifact layout, and
@@ -146,7 +146,7 @@ The following illustrative entry shows the level of detail used. It is separate 
   functionality and automatic mode records `automaticValidation` for the same
   charter. Technical tests alone do not close a ticket, and recommendations
   must remain context-aware rather than generic.
-- **Source basis:** `README.md:1-end`.
+- **Source basis:** `workflow-guide.md:1-end`.
 - **Status:** Workflow updated
 
 ### `aidd-config.yml`

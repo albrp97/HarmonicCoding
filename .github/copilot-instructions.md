@@ -1,5 +1,7 @@
 # Harmonic Coding Copilot Instructions
 
+**Scope:** For the EVA Pi runtime, installer, benchmark harness and related docs, use the EVA section of [AGENTS.md](../AGENTS.md). Do not apply the repository-adoption, ticket, evidence or delivery lifecycle below to EVA changes. The workflow contracts that follow govern the separate planning and delivery bundle.
+
 Use repository-native, evidence-first delivery. Follow the actual repository's
 structure, tooling, provider, and conventions; never invent commands or context.
 This file defines core coding behavior and workflow routing; detailed lifecycle

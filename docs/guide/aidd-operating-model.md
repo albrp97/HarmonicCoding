@@ -12,7 +12,7 @@ own test runner, CI, or hosting provider.
 Read these files in order:
 
 1. `vision.md` for the purpose and durable constraints of Harmonic Coding.
-2. `.github/README.md` for the bundle inventory and quick reference.
+2. [Workflow quick reference](../../.github/workflow-guide.md) for the bundle inventory and commands.
 3. `.github/aidd-config.yml` for the machine-readable delivery contract.
 4. `.github/skills/development-mode.md` for guided and automatic behavior.
 5. `docs/guide/aidd-use-case-workflows.md` for task-specific recipes.

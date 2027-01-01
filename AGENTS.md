@@ -1,8 +1,20 @@
 # Harmonic Coding Agent Instructions
 
-This repository is the source of truth for the Harmonic Coding workflow system.
+Choose the relevant surface first. The Pi runtime and the older repository workflow bundle are independent. Never install either into a user's home or project just to run checks.
 
-## Read order
+## EVA for Pi
+
+For `pi/`, `scripts/`, `benchmarks/eva/` and their documentation, start with `README.md`, `docs/guide/pi.md` and the relevant section of `docs/eva-pi-development.md` or `benchmarks/eva/README.md`. These tasks do not require the separate planning and delivery workflow below.
+
+- Protect existing sessions, branch-local evidence, explicit permissions, model choices and the optional nature of the dotfiles theme. No implicit delegation or privileged web access.
+- Reproduce changed behavior offline, run the focused check and review the diff. Use a disposable HOME for installation tests. Do not send private histories to providers or start a paid evaluation without explicit authorization.
+- Keep the installed six skills under `pi/agent/skills` separate from `.github/skills`. The latter are not Pi startup instructions. Keep visual-only work in EVANGELION_dotfiles.
+
+## Repository workflow bundle only
+
+The remainder of this file governs work on the original workflow bundle and its adoption in other projects.
+
+### Read order
 
 Before major work, read these in order:
 

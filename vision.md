@@ -1,4 +1,12 @@
-## Purpose
+# Harmonic Coding
+
+## EVA for Pi
+
+Make long-running, human-directed engineering work easier to resume and verify. Keep recent evidence available, carry forward decisions with their sources, and let independent tasks run without giving workers ownership of edits or approvals. Research needs attributable evidence; writing may need no observation at all.
+
+Maintain a standalone runtime for Pi on macOS and Linux, independent of any desktop theme, repository workflow or hosted memory service. Measure useful retention, correctness, time and spend separately. Treat experimental filtering and benchmark-only adaptations as distinct from shipped features. Success includes being able to install, upgrade and test without overwriting user sessions or requiring a particular model subscription.
+
+## Repository workflow bundle — original purpose
 
 Harmonic Coding exists to turn AI-assisted software engineering into a repeatable delivery system. It packages the research, workflows, and operating guidance needed to shape repositories, plan work, run implementation loops, and keep AI coding disciplined instead of ad hoc.
 
